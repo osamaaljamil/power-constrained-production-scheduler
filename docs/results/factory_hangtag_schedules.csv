@@ -1,0 +1,1101 @@
+Schedule,Machine,Task,Start_Slot
+"Simple rule, published runs per machine",MAQ118,Harden[1],18
+"Simple rule, published runs per machine",MAQ118,Harden[0.5],27
+"Simple rule, published runs per machine",MAQ118,Ironing,36
+"Simple rule, published runs per machine",MAQ118,Harden[1],54
+"Simple rule, published runs per machine",MAQ118,Harden[0.5],63
+"Simple rule, published runs per machine",MAQ118,Ironing,70
+"Simple rule, published runs per machine",MAQ118,Harden[1],89
+"Simple rule, published runs per machine",MAQ118,Ironing,103
+"Simple rule, published runs per machine",MAQ118,Ironing,121
+"Simple rule, published runs per machine",MAQ118,Harden[0.5],133
+"Simple rule, published runs per machine",MAQ118,Ironing,199
+"Simple rule, published runs per machine",MAQ118,Harden[1],211
+"Simple rule, published runs per machine",MAQ118,Harden[0.5],220
+"Simple rule, published runs per machine",MAQ118,Harden[0.5],227
+"Simple rule, published runs per machine",MAQ118,Harden[1],233
+"Simple rule, published runs per machine",MAQ118,Harden[1.5],242
+"Simple rule, published runs per machine",MAQ118,Harden[1.5],258
+"Simple rule, published runs per machine",MAQ118,Harden[2],273
+"Simple rule, published runs per machine",MAQ118,Harden[1],296
+"Simple rule, published runs per machine",MAQ118,Harden[0.5],305
+"Simple rule, published runs per machine",MAQ118,Harden[0.5],314
+"Simple rule, published runs per machine",MAQ118,Harden[0.5],322
+"Simple rule, published runs per machine",MAQ118,Harden[0.5],332
+"Simple rule, published runs per machine",MAQ118,Ironing,395
+"Simple rule, published runs per machine",MAQ118,Harden[0.5],407
+"Simple rule, published runs per machine",MAQ118,Harden[2],414
+"Simple rule, published runs per machine",MAQ118,Harden[0.5],437
+"Simple rule, published runs per machine",MAQ118,Harden[1],443
+"Simple rule, published runs per machine",MAQ118,Harden[1.5],452
+"Simple rule, published runs per machine",MAQ118,Harden[2],467
+"Simple rule, published runs per machine",MAQ118,Harden[1],492
+"Simple rule, published runs per machine",MAQ118,Harden[1],501
+"Simple rule, published runs per machine",MAQ118,Ironing,510
+"Simple rule, published runs per machine",MAQ118,Ironing,524
+"Simple rule, published runs per machine",MAQ118,Harden[1],590
+"Simple rule, published runs per machine",MAQ118,Harden[1],599
+"Simple rule, published runs per machine",MAQ118,Harden[1],615
+"Simple rule, published runs per machine",MAQ118,Harden[1.5],624
+"Simple rule, published runs per machine",MAQ118,Harden[1.5],641
+"Simple rule, published runs per machine",MAQ118,Harden[1],656
+"Simple rule, published runs per machine",MAQ118,Harden[1],665
+"Simple rule, published runs per machine",MAQ118,Harden[0.5],676
+"Simple rule, published runs per machine",MAQ118,Harden[1],686
+"Simple rule, published runs per machine",MAQ118,Harden[0.5],695
+"Simple rule, published runs per machine",MAQ118,Ironing,702
+"Simple rule, published runs per machine",MAQ118,Ironing,721
+"Simple rule, published runs per machine",MAQ118,Harden[1],784
+"Simple rule, published runs per machine",MAQ118,Harden[0.5],793
+"Simple rule, published runs per machine",MAQ118,Harden[0.5],801
+"Simple rule, published runs per machine",MAQ118,Harden[1],806
+"Simple rule, published runs per machine",MAQ118,Harden[1.5],815
+"Simple rule, published runs per machine",MAQ118,Harden[1.5],833
+"Simple rule, published runs per machine",MAQ118,Harden[1],848
+"Simple rule, published runs per machine",MAQ118,Harden[1],857
+"Simple rule, published runs per machine",MAQ118,Harden[1],869
+"Simple rule, published runs per machine",MAQ118,Harden[1],878
+"Simple rule, published runs per machine",MAQ118,Harden[0.5],887
+"Simple rule, published runs per machine",MAQ118,Ironing,896
+"Simple rule, published runs per machine",MAQ118,Ironing,908
+"Simple rule, published runs per machine",MAQ118,Ironing,961
+"Simple rule, published runs per machine",MAQ118,Ironing,997
+"Simple rule, published runs per machine",MAQ118,Harden[1],1014
+"Simple rule, published runs per machine",MAQ118,Harden[1],1023
+"Simple rule, published runs per machine",MAQ118,Ironing,1034
+"Simple rule, published runs per machine",MAQ118,Ironing,1047
+"Simple rule, published runs per machine",MAQ118,Harden[0.5],1059
+"Simple rule, published runs per machine",MAQ118,Harden[1],1066
+"Simple rule, published runs per machine",MAQ118,Harden[1],1075
+"Simple rule, published runs per machine",MAQ118,Ironing,1089
+"Simple rule, published runs per machine",MAQ119,Harden[0.5],0
+"Simple rule, published runs per machine",MAQ119,Harden[1],14
+"Simple rule, published runs per machine",MAQ119,Harden[1],32
+"Simple rule, published runs per machine",MAQ119,Harden[1],49
+"Simple rule, published runs per machine",MAQ119,Harden[1],68
+"Simple rule, published runs per machine",MAQ119,Harden[0.5],84
+"Simple rule, published runs per machine",MAQ119,Harden[1],97
+"Simple rule, published runs per machine",MAQ119,Harden[1],114
+"Simple rule, published runs per machine",MAQ119,Harden[1],135
+"Simple rule, published runs per machine",MAQ119,Harden[1],151
+"Simple rule, published runs per machine",MAQ119,Harden[0.5],180
+"Simple rule, published runs per machine",MAQ119,Harden[0.5],192
+"Simple rule, published runs per machine",MAQ119,Harden[1],205
+"Simple rule, published runs per machine",MAQ119,Harden[1.5],229
+"Simple rule, published runs per machine",MAQ119,Ironing,254
+"Simple rule, published runs per machine",MAQ119,Ironing,266
+"Simple rule, published runs per machine",MAQ119,Harden[1],275
+"Simple rule, published runs per machine",MAQ119,Harden[1],293
+"Simple rule, published runs per machine",MAQ119,Harden[1],310
+"Simple rule, published runs per machine",MAQ119,Harden[1],326
+"Simple rule, published runs per machine",MAQ119,Harden[1],342
+"Simple rule, published runs per machine",MAQ119,Harden[0.5],372
+"Simple rule, published runs per machine",MAQ119,Harden[1],395
+"Simple rule, published runs per machine",MAQ119,Harden[1],411
+"Simple rule, published runs per machine",MAQ119,Ironing,434
+"Simple rule, published runs per machine",MAQ119,Ironing,443
+"Simple rule, published runs per machine",MAQ119,Ironing,460
+"Simple rule, published runs per machine",MAQ119,Harden[1],469
+"Simple rule, published runs per machine",MAQ119,Ironing,487
+"Simple rule, published runs per machine",MAQ119,Harden[1],496
+"Simple rule, published runs per machine",MAQ119,Harden[1],512
+"Simple rule, published runs per machine",MAQ119,Harden[1],528
+"Simple rule, published runs per machine",MAQ119,Harden[1],544
+"Simple rule, published runs per machine",MAQ119,Harden[1],560
+"Simple rule, published runs per machine",MAQ119,Harden[0.5],578
+"Simple rule, published runs per machine",MAQ119,Harden[1],590
+"Simple rule, published runs per machine",MAQ119,Ironing,607
+"Simple rule, published runs per machine",MAQ119,Ironing,616
+"Simple rule, published runs per machine",MAQ119,Ironing,632
+"Simple rule, published runs per machine",MAQ119,Ironing,649
+"Simple rule, published runs per machine",MAQ119,Harden[0.5],661
+"Simple rule, published runs per machine",MAQ119,Ironing,673
+"Simple rule, published runs per machine",MAQ119,Harden[1],682
+"Simple rule, published runs per machine",MAQ119,Harden[1],698
+"Simple rule, published runs per machine",MAQ119,Harden[1],714
+"Simple rule, published runs per machine",MAQ119,Harden[1],730
+"Simple rule, published runs per machine",MAQ119,Harden[0.5],756
+"Simple rule, published runs per machine",MAQ119,Harden[1],782
+"Simple rule, published runs per machine",MAQ119,Harden[1],798
+"Simple rule, published runs per machine",MAQ119,Ironing,814
+"Simple rule, published runs per machine",MAQ119,Ironing,824
+"Simple rule, published runs per machine",MAQ119,Ironing,841
+"Simple rule, published runs per machine",MAQ119,Harden[0.5],853
+"Simple rule, published runs per machine",MAQ119,Harden[1],865
+"Simple rule, published runs per machine",MAQ119,Ironing,885
+"Simple rule, published runs per machine",MAQ119,Harden[1],894
+"Simple rule, published runs per machine",MAQ119,Harden[1],910
+"Simple rule, published runs per machine",MAQ119,Harden[1],926
+"Simple rule, published runs per machine",MAQ119,Harden[1],960
+"Simple rule, published runs per machine",MAQ119,Harden[1],976
+"Simple rule, published runs per machine",MAQ119,Harden[1],993
+"Simple rule, published runs per machine",MAQ119,Harden[1],1009
+"Simple rule, published runs per machine",MAQ119,Harden[1],1032
+"Simple rule, published runs per machine",MAQ119,Ironing,1057
+"Simple rule, published runs per machine",MAQ119,Harden[1],1066
+"Simple rule, published runs per machine",MAQ119,Ironing,1083
+"Simple rule, published runs per machine",MAQ119,Harden[1],1092
+"Simple rule, published runs per machine",MAQ119,Harden[1],1108
+"Simple rule, published runs per machine",MAQ120,Sublimation,1
+"Simple rule, published runs per machine",MAQ120,Ironing,5
+"Simple rule, published runs per machine",MAQ120,Sublimation,16
+"Simple rule, published runs per machine",MAQ120,Anti-Shrinkage,20
+"Simple rule, published runs per machine",MAQ120,Sublimation,28
+"Simple rule, published runs per machine",MAQ120,Anti-Shrinkage,34
+"Simple rule, published runs per machine",MAQ120,Sublimation,45
+"Simple rule, published runs per machine",MAQ120,Sublimation,49
+"Simple rule, published runs per machine",MAQ120,Anti-Shrinkage,53
+"Simple rule, published runs per machine",MAQ120,Anti-Shrinkage,60
+"Simple rule, published runs per machine",MAQ120,Anti-Shrinkage,70
+"Simple rule, published runs per machine",MAQ120,Ironing,77
+"Simple rule, published runs per machine",MAQ120,Anti-Shrinkage,86
+"Simple rule, published runs per machine",MAQ120,Anti-Shrinkage,93
+"Simple rule, published runs per machine",MAQ120,Anti-Shrinkage,100
+"Simple rule, published runs per machine",MAQ120,Anti-Shrinkage,107
+"Simple rule, published runs per machine",MAQ120,Sublimation,114
+"Simple rule, published runs per machine",MAQ120,Anti-Shrinkage,118
+"Simple rule, published runs per machine",MAQ120,Anti-Shrinkage,127
+"Simple rule, published runs per machine",MAQ120,Sublimation,135
+"Simple rule, published runs per machine",MAQ120,Anti-Shrinkage,139
+"Simple rule, published runs per machine",MAQ120,Anti-Shrinkage,146
+"Simple rule, published runs per machine",MAQ120,Sublimation,154
+"Simple rule, published runs per machine",MAQ120,Anti-Shrinkage,158
+"Simple rule, published runs per machine",MAQ120,Sublimation,167
+"Simple rule, published runs per machine",MAQ120,Anti-Shrinkage,180
+"Simple rule, published runs per machine",MAQ120,Sublimation,187
+"Simple rule, published runs per machine",MAQ120,Sublimation,192
+"Simple rule, published runs per machine",MAQ120,Sublimation,196
+"Simple rule, published runs per machine",MAQ120,Anti-Shrinkage,202
+"Simple rule, published runs per machine",MAQ120,Sublimation,211
+"Simple rule, published runs per machine",MAQ120,Ironing,215
+"Simple rule, published runs per machine",MAQ120,Anti-Shrinkage,224
+"Simple rule, published runs per machine",MAQ120,Sublimation,234
+"Simple rule, published runs per machine",MAQ120,Ironing,238
+"Simple rule, published runs per machine",MAQ120,Sublimation,249
+"Simple rule, published runs per machine",MAQ120,Ironing,256
+"Simple rule, published runs per machine",MAQ120,Anti-Shrinkage,268
+"Simple rule, published runs per machine",MAQ120,Ironing,277
+"Simple rule, published runs per machine",MAQ120,Ironing,287
+"Simple rule, published runs per machine",MAQ120,Ironing,296
+"Simple rule, published runs per machine",MAQ120,Anti-Shrinkage,305
+"Simple rule, published runs per machine",MAQ120,Anti-Shrinkage,312
+"Simple rule, published runs per machine",MAQ120,Anti-Shrinkage,319
+"Simple rule, published runs per machine",MAQ120,Anti-Shrinkage,329
+"Simple rule, published runs per machine",MAQ120,Anti-Shrinkage,336
+"Simple rule, published runs per machine",MAQ120,Sublimation,343
+"Simple rule, published runs per machine",MAQ120,Sublimation,347
+"Simple rule, published runs per machine",MAQ120,Anti-Shrinkage,351
+"Simple rule, published runs per machine",MAQ120,Sublimation,358
+"Simple rule, published runs per machine",MAQ120,Anti-Shrinkage,372
+"Simple rule, published runs per machine",MAQ120,Sublimation,379
+"Simple rule, published runs per machine",MAQ120,Ironing,386
+"Simple rule, published runs per machine",MAQ120,Anti-Shrinkage,397
+"Simple rule, published runs per machine",MAQ120,Anti-Shrinkage,404
+"Simple rule, published runs per machine",MAQ120,Anti-Shrinkage,412
+"Simple rule, published runs per machine",MAQ120,Ironing,422
+"Simple rule, published runs per machine",MAQ120,Ironing,431
+"Simple rule, published runs per machine",MAQ120,Ironing,440
+"Simple rule, published runs per machine",MAQ120,Ironing,450
+"Simple rule, published runs per machine",MAQ120,Anti-Shrinkage,462
+"Simple rule, published runs per machine",MAQ120,Ironing,471
+"Simple rule, published runs per machine",MAQ120,Ironing,480
+"Simple rule, published runs per machine",MAQ120,Anti-Shrinkage,489
+"Simple rule, published runs per machine",MAQ120,Anti-Shrinkage,498
+"Simple rule, published runs per machine",MAQ120,Anti-Shrinkage,505
+"Simple rule, published runs per machine",MAQ120,Anti-Shrinkage,514
+"Simple rule, published runs per machine",MAQ120,Anti-Shrinkage,521
+"Simple rule, published runs per machine",MAQ120,Anti-Shrinkage,532
+"Simple rule, published runs per machine",MAQ120,Anti-Shrinkage,539
+"Simple rule, published runs per machine",MAQ120,Sublimation,548
+"Simple rule, published runs per machine",MAQ120,Anti-Shrinkage,552
+"Simple rule, published runs per machine",MAQ120,Sublimation,559
+"Simple rule, published runs per machine",MAQ120,Sublimation,564
+"Simple rule, published runs per machine",MAQ120,Sublimation,568
+"Simple rule, published runs per machine",MAQ120,Sublimation,572
+"Simple rule, published runs per machine",MAQ120,Sublimation,586
+"Simple rule, published runs per machine",MAQ120,Sublimation,592
+"Simple rule, published runs per machine",MAQ120,Anti-Shrinkage,596
+"Simple rule, published runs per machine",MAQ120,Anti-Shrinkage,603
+"Simple rule, published runs per machine",MAQ120,Anti-Shrinkage,610
+"Simple rule, published runs per machine",MAQ120,Ironing,618
+"Simple rule, published runs per machine",MAQ120,Sublimation,627
+"Simple rule, published runs per machine",MAQ120,Ironing,633
+"Simple rule, published runs per machine",MAQ120,Ironing,643
+"Simple rule, published runs per machine",MAQ120,Ironing,652
+"Simple rule, published runs per machine",MAQ120,Ironing,661
+"Simple rule, published runs per machine",MAQ120,Ironing,673
+"Simple rule, published runs per machine",MAQ120,Anti-Shrinkage,682
+"Simple rule, published runs per machine",MAQ120,Ironing,689
+"Simple rule, published runs per machine",MAQ120,Ironing,698
+"Simple rule, published runs per machine",MAQ120,Anti-Shrinkage,707
+"Simple rule, published runs per machine",MAQ120,Sublimation,714
+"Simple rule, published runs per machine",MAQ120,Anti-Shrinkage,718
+"Simple rule, published runs per machine",MAQ120,Anti-Shrinkage,725
+"Simple rule, published runs per machine",MAQ120,Anti-Shrinkage,734
+"Simple rule, published runs per machine",MAQ120,Sublimation,756
+"Simple rule, published runs per machine",MAQ120,Sublimation,760
+"Simple rule, published runs per machine",MAQ120,Sublimation,764
+"Simple rule, published runs per machine",MAQ120,Ironing,789
+"Simple rule, published runs per machine",MAQ120,Anti-Shrinkage,799
+"Simple rule, published runs per machine",MAQ120,Sublimation,809
+"Simple rule, published runs per machine",MAQ120,Ironing,813
+"Simple rule, published runs per machine",MAQ120,Sublimation,822
+"Simple rule, published runs per machine",MAQ120,Ironing,827
+"Simple rule, published runs per machine",MAQ120,Anti-Shrinkage,836
+"Simple rule, published runs per machine",MAQ120,Ironing,844
+"Simple rule, published runs per machine",MAQ120,Anti-Shrinkage,853
+"Simple rule, published runs per machine",MAQ120,Ironing,860
+"Simple rule, published runs per machine",MAQ120,Sublimation,872
+"Simple rule, published runs per machine",MAQ120,Ironing,876
+"Simple rule, published runs per machine",MAQ120,Anti-Shrinkage,889
+"Simple rule, published runs per machine",MAQ120,Anti-Shrinkage,896
+"Simple rule, published runs per machine",MAQ120,Anti-Shrinkage,903
+"Simple rule, published runs per machine",MAQ120,Anti-Shrinkage,912
+"Simple rule, published runs per machine",MAQ120,Anti-Shrinkage,919
+"Simple rule, published runs per machine",MAQ120,Anti-Shrinkage,928
+"Simple rule, published runs per machine",MAQ120,Anti-Shrinkage,960
+"Simple rule, published runs per machine",MAQ120,Anti-Shrinkage,967
+"Simple rule, published runs per machine",MAQ120,Sublimation,975
+"Simple rule, published runs per machine",MAQ120,Sublimation,980
+"Simple rule, published runs per machine",MAQ120,Ironing,984
+"Simple rule, published runs per machine",MAQ120,Sublimation,994
+"Simple rule, published runs per machine",MAQ120,Ironing,1000
+"Simple rule, published runs per machine",MAQ120,Ironing,1011
+"Simple rule, published runs per machine",MAQ120,Ironing,1021
+"Simple rule, published runs per machine",MAQ120,Ironing,1033
+"Simple rule, published runs per machine",MAQ120,Ironing,1042
+"Simple rule, published runs per machine",MAQ120,Sublimation,1053
+"Simple rule, published runs per machine",MAQ120,Ironing,1057
+"Simple rule, published runs per machine",MAQ120,Ironing,1066
+"Simple rule, published runs per machine",MAQ120,Anti-Shrinkage,1075
+"Simple rule, published runs per machine",MAQ120,Sublimation,1082
+"Simple rule, published runs per machine",MAQ120,Anti-Shrinkage,1086
+"Simple rule, published runs per machine",MAQ120,Anti-Shrinkage,1094
+"Simple rule, published runs per machine",MAQ120,Anti-Shrinkage,1101
+"Simple rule, published runs per machine",MAQ120,Sublimation,1109
+"Simple rule, published runs per machine",MAQ120,Anti-Shrinkage,1113
+"CP-SAT, published runs per machine",MAQ118,Ironing,23
+"CP-SAT, published runs per machine",MAQ118,Ironing,58
+"CP-SAT, published runs per machine",MAQ118,Harden[0.5],82
+"CP-SAT, published runs per machine",MAQ118,Ironing,88
+"CP-SAT, published runs per machine",MAQ118,Harden[0.5],100
+"CP-SAT, published runs per machine",MAQ118,Ironing,105
+"CP-SAT, published runs per machine",MAQ118,Harden[0.5],118
+"CP-SAT, published runs per machine",MAQ118,Ironing,123
+"CP-SAT, published runs per machine",MAQ118,Harden[0.5],135
+"CP-SAT, published runs per machine",MAQ118,Harden[0.5],202
+"CP-SAT, published runs per machine",MAQ118,Harden[0.5],207
+"CP-SAT, published runs per machine",MAQ118,Ironing,218
+"CP-SAT, published runs per machine",MAQ118,Harden[1],231
+"CP-SAT, published runs per machine",MAQ118,Harden[1],240
+"CP-SAT, published runs per machine",MAQ118,Harden[1],249
+"CP-SAT, published runs per machine",MAQ118,Harden[1.5],258
+"CP-SAT, published runs per machine",MAQ118,Harden[1],273
+"CP-SAT, published runs per machine",MAQ118,Harden[1],282
+"CP-SAT, published runs per machine",MAQ118,Ironing,292
+"CP-SAT, published runs per machine",MAQ118,Harden[2],305
+"CP-SAT, published runs per machine",MAQ118,Harden[0.5],330
+"CP-SAT, published runs per machine",MAQ118,Harden[0.5],335
+"CP-SAT, published runs per machine",MAQ118,Harden[0.5],342
+"CP-SAT, published runs per machine",MAQ118,Ironing,403
+"CP-SAT, published runs per machine",MAQ118,Ironing,415
+"CP-SAT, published runs per machine",MAQ118,Harden[1],427
+"CP-SAT, published runs per machine",MAQ118,Harden[1],438
+"CP-SAT, published runs per machine",MAQ118,Harden[1.5],450
+"CP-SAT, published runs per machine",MAQ118,Harden[1],467
+"CP-SAT, published runs per machine",MAQ118,Harden[2],476
+"CP-SAT, published runs per machine",MAQ118,Harden[1],499
+"CP-SAT, published runs per machine",MAQ118,Ironing,508
+"CP-SAT, published runs per machine",MAQ118,Ironing,520
+"CP-SAT, published runs per machine",MAQ118,Harden[0.5],595
+"CP-SAT, published runs per machine",MAQ118,Harden[1.5],600
+"CP-SAT, published runs per machine",MAQ118,Harden[1],615
+"CP-SAT, published runs per machine",MAQ118,Harden[1.5],624
+"CP-SAT, published runs per machine",MAQ118,Harden[1],639
+"CP-SAT, published runs per machine",MAQ118,Harden[1],648
+"CP-SAT, published runs per machine",MAQ118,Harden[1],657
+"CP-SAT, published runs per machine",MAQ118,Harden[1],666
+"CP-SAT, published runs per machine",MAQ118,Harden[1],675
+"CP-SAT, published runs per machine",MAQ118,Ironing,686
+"CP-SAT, published runs per machine",MAQ118,Ironing,703
+"CP-SAT, published runs per machine",MAQ118,Harden[0.5],789
+"CP-SAT, published runs per machine",MAQ118,Harden[1.5],794
+"CP-SAT, published runs per machine",MAQ118,Harden[1],810
+"CP-SAT, published runs per machine",MAQ118,Harden[1],820
+"CP-SAT, published runs per machine",MAQ118,Harden[1],829
+"CP-SAT, published runs per machine",MAQ118,Harden[1],838
+"CP-SAT, published runs per machine",MAQ118,Harden[1],847
+"CP-SAT, published runs per machine",MAQ118,Harden[0.5],856
+"CP-SAT, published runs per machine",MAQ118,Harden[1],861
+"CP-SAT, published runs per machine",MAQ118,Harden[1],870
+"CP-SAT, published runs per machine",MAQ118,Harden[2],879
+"CP-SAT, published runs per machine",MAQ118,Harden[0.5],904
+"CP-SAT, published runs per machine",MAQ118,Harden[0.5],909
+"CP-SAT, published runs per machine",MAQ118,Ironing,961
+"CP-SAT, published runs per machine",MAQ118,Harden[0.5],980
+"CP-SAT, published runs per machine",MAQ118,Harden[0.5],989
+"CP-SAT, published runs per machine",MAQ118,Ironing,999
+"CP-SAT, published runs per machine",MAQ118,Harden[0.5],1015
+"CP-SAT, published runs per machine",MAQ118,Harden[1.5],1020
+"CP-SAT, published runs per machine",MAQ118,Harden[1],1039
+"CP-SAT, published runs per machine",MAQ118,Harden[1],1048
+"CP-SAT, published runs per machine",MAQ118,Harden[1],1057
+"CP-SAT, published runs per machine",MAQ118,Harden[1.5],1067
+"CP-SAT, published runs per machine",MAQ118,Ironing,1082
+"CP-SAT, published runs per machine",MAQ118,Ironing,1094
+"CP-SAT, published runs per machine",MAQ119,Harden[0.5],0
+"CP-SAT, published runs per machine",MAQ119,Harden[1],18
+"CP-SAT, published runs per machine",MAQ119,Harden[1],36
+"CP-SAT, published runs per machine",MAQ119,Harden[1],52
+"CP-SAT, published runs per machine",MAQ119,Ironing,69
+"CP-SAT, published runs per machine",MAQ119,Harden[1],80
+"CP-SAT, published runs per machine",MAQ119,Harden[1],96
+"CP-SAT, published runs per machine",MAQ119,Harden[1],113
+"CP-SAT, published runs per machine",MAQ119,Harden[1],129
+"CP-SAT, published runs per machine",MAQ119,Harden[1],150
+"CP-SAT, published runs per machine",MAQ119,Harden[1],192
+"CP-SAT, published runs per machine",MAQ119,Harden[1],211
+"CP-SAT, published runs per machine",MAQ119,Harden[1],229
+"CP-SAT, published runs per machine",MAQ119,Ironing,245
+"CP-SAT, published runs per machine",MAQ119,Harden[0.5],254
+"CP-SAT, published runs per machine",MAQ119,Harden[1.5],266
+"CP-SAT, published runs per machine",MAQ119,Ironing,293
+"CP-SAT, published runs per machine",MAQ119,Harden[1],303
+"CP-SAT, published runs per machine",MAQ119,Harden[1],328
+"CP-SAT, published runs per machine",MAQ119,Harden[1],346
+"CP-SAT, published runs per machine",MAQ119,Ironing,372
+"CP-SAT, published runs per machine",MAQ119,Harden[1],396
+"CP-SAT, published runs per machine",MAQ119,Harden[1],414
+"CP-SAT, published runs per machine",MAQ119,Harden[0.5],430
+"CP-SAT, published runs per machine",MAQ119,Harden[0.5],446
+"CP-SAT, published runs per machine",MAQ119,Harden[0.5],458
+"CP-SAT, published runs per machine",MAQ119,Ironing,471
+"CP-SAT, published runs per machine",MAQ119,Harden[0.5],480
+"CP-SAT, published runs per machine",MAQ119,Harden[1],496
+"CP-SAT, published runs per machine",MAQ119,Harden[1],514
+"CP-SAT, published runs per machine",MAQ119,Harden[1],544
+"CP-SAT, published runs per machine",MAQ119,Harden[1],560
+"CP-SAT, published runs per machine",MAQ119,Harden[1],581
+"CP-SAT, published runs per machine",MAQ119,Ironing,597
+"CP-SAT, published runs per machine",MAQ119,Harden[1],607
+"CP-SAT, published runs per machine",MAQ119,Ironing,623
+"CP-SAT, published runs per machine",MAQ119,Harden[0.5],633
+"CP-SAT, published runs per machine",MAQ119,Ironing,645
+"CP-SAT, published runs per machine",MAQ119,Ironing,654
+"CP-SAT, published runs per machine",MAQ119,Harden[1],663
+"CP-SAT, published runs per machine",MAQ119,Ironing,683
+"CP-SAT, published runs per machine",MAQ119,Harden[1],698
+"CP-SAT, published runs per machine",MAQ119,Harden[1],715
+"CP-SAT, published runs per machine",MAQ119,Harden[1],731
+"CP-SAT, published runs per machine",MAQ119,Harden[1],751
+"CP-SAT, published runs per machine",MAQ119,Harden[1],792
+"CP-SAT, published runs per machine",MAQ119,Ironing,814
+"CP-SAT, published runs per machine",MAQ119,Ironing,823
+"CP-SAT, published runs per machine",MAQ119,Ironing,832
+"CP-SAT, published runs per machine",MAQ119,Ironing,841
+"CP-SAT, published runs per machine",MAQ119,Harden[0.5],850
+"CP-SAT, published runs per machine",MAQ119,Harden[1],866
+"CP-SAT, published runs per machine",MAQ119,Ironing,885
+"CP-SAT, published runs per machine",MAQ119,Harden[1],899
+"CP-SAT, published runs per machine",MAQ119,Harden[1],917
+"CP-SAT, published runs per machine",MAQ119,Harden[1],933
+"CP-SAT, published runs per machine",MAQ119,Harden[1],960
+"CP-SAT, published runs per machine",MAQ119,Harden[1],977
+"CP-SAT, published runs per machine",MAQ119,Harden[1],993
+"CP-SAT, published runs per machine",MAQ119,Ironing,1010
+"CP-SAT, published runs per machine",MAQ119,Harden[1],1019
+"CP-SAT, published runs per machine",MAQ119,Ironing,1035
+"CP-SAT, published runs per machine",MAQ119,Harden[1],1044
+"CP-SAT, published runs per machine",MAQ119,Harden[0.5],1060
+"CP-SAT, published runs per machine",MAQ119,Harden[1],1072
+"CP-SAT, published runs per machine",MAQ119,Harden[1],1088
+"CP-SAT, published runs per machine",MAQ119,Harden[1],1106
+"CP-SAT, published runs per machine",MAQ119,Harden[1],1124
+"CP-SAT, published runs per machine",MAQ120,Sublimation,1
+"CP-SAT, published runs per machine",MAQ120,Anti-Shrinkage,6
+"CP-SAT, published runs per machine",MAQ120,Anti-Shrinkage,13
+"CP-SAT, published runs per machine",MAQ120,Anti-Shrinkage,20
+"CP-SAT, published runs per machine",MAQ120,Ironing,27
+"CP-SAT, published runs per machine",MAQ120,Ironing,37
+"CP-SAT, published runs per machine",MAQ120,Ironing,46
+"CP-SAT, published runs per machine",MAQ120,Anti-Shrinkage,55
+"CP-SAT, published runs per machine",MAQ120,Sublimation,64
+"CP-SAT, published runs per machine",MAQ120,Anti-Shrinkage,71
+"CP-SAT, published runs per machine",MAQ120,Anti-Shrinkage,78
+"CP-SAT, published runs per machine",MAQ120,Anti-Shrinkage,85
+"CP-SAT, published runs per machine",MAQ120,Ironing,92
+"CP-SAT, published runs per machine",MAQ120,Anti-Shrinkage,102
+"CP-SAT, published runs per machine",MAQ120,Ironing,109
+"CP-SAT, published runs per machine",MAQ120,Anti-Shrinkage,120
+"CP-SAT, published runs per machine",MAQ120,Ironing,130
+"CP-SAT, published runs per machine",MAQ120,Anti-Shrinkage,139
+"CP-SAT, published runs per machine",MAQ120,Anti-Shrinkage,146
+"CP-SAT, published runs per machine",MAQ120,Ironing,153
+"CP-SAT, published runs per machine",MAQ120,Anti-Shrinkage,162
+"CP-SAT, published runs per machine",MAQ120,Anti-Shrinkage,169
+"CP-SAT, published runs per machine",MAQ120,Anti-Shrinkage,178
+"CP-SAT, published runs per machine",MAQ120,Anti-Shrinkage,185
+"CP-SAT, published runs per machine",MAQ120,Anti-Shrinkage,204
+"CP-SAT, published runs per machine",MAQ120,Anti-Shrinkage,215
+"CP-SAT, published runs per machine",MAQ120,Anti-Shrinkage,222
+"CP-SAT, published runs per machine",MAQ120,Anti-Shrinkage,229
+"CP-SAT, published runs per machine",MAQ120,Ironing,236
+"CP-SAT, published runs per machine",MAQ120,Ironing,245
+"CP-SAT, published runs per machine",MAQ120,Sublimation,257
+"CP-SAT, published runs per machine",MAQ120,Sublimation,261
+"CP-SAT, published runs per machine",MAQ120,Sublimation,265
+"CP-SAT, published runs per machine",MAQ120,Anti-Shrinkage,270
+"CP-SAT, published runs per machine",MAQ120,Ironing,280
+"CP-SAT, published runs per machine",MAQ120,Sublimation,290
+"CP-SAT, published runs per machine",MAQ120,Sublimation,294
+"CP-SAT, published runs per machine",MAQ120,Ironing,298
+"CP-SAT, published runs per machine",MAQ120,Ironing,307
+"CP-SAT, published runs per machine",MAQ120,Anti-Shrinkage,317
+"CP-SAT, published runs per machine",MAQ120,Anti-Shrinkage,325
+"CP-SAT, published runs per machine",MAQ120,Anti-Shrinkage,332
+"CP-SAT, published runs per machine",MAQ120,Anti-Shrinkage,339
+"CP-SAT, published runs per machine",MAQ120,Anti-Shrinkage,348
+"CP-SAT, published runs per machine",MAQ120,Anti-Shrinkage,355
+"CP-SAT, published runs per machine",MAQ120,Ironing,368
+"CP-SAT, published runs per machine",MAQ120,Anti-Shrinkage,377
+"CP-SAT, published runs per machine",MAQ120,Ironing,384
+"CP-SAT, published runs per machine",MAQ120,Anti-Shrinkage,393
+"CP-SAT, published runs per machine",MAQ120,Anti-Shrinkage,400
+"CP-SAT, published runs per machine",MAQ120,Sublimation,409
+"CP-SAT, published runs per machine",MAQ120,Ironing,414
+"CP-SAT, published runs per machine",MAQ120,Sublimation,423
+"CP-SAT, published runs per machine",MAQ120,Anti-Shrinkage,435
+"CP-SAT, published runs per machine",MAQ120,Sublimation,443
+"CP-SAT, published runs per machine",MAQ120,Sublimation,447
+"CP-SAT, published runs per machine",MAQ120,Sublimation,453
+"CP-SAT, published runs per machine",MAQ120,Ironing,458
+"CP-SAT, published runs per machine",MAQ120,Ironing,468
+"CP-SAT, published runs per machine",MAQ120,Anti-Shrinkage,477
+"CP-SAT, published runs per machine",MAQ120,Ironing,486
+"CP-SAT, published runs per machine",MAQ120,Anti-Shrinkage,497
+"CP-SAT, published runs per machine",MAQ120,Anti-Shrinkage,507
+"CP-SAT, published runs per machine",MAQ120,Anti-Shrinkage,517
+"CP-SAT, published runs per machine",MAQ120,Ironing,529
+"CP-SAT, published runs per machine",MAQ120,Anti-Shrinkage,538
+"CP-SAT, published runs per machine",MAQ120,Anti-Shrinkage,546
+"CP-SAT, published runs per machine",MAQ120,Anti-Shrinkage,558
+"CP-SAT, published runs per machine",MAQ120,Anti-Shrinkage,565
+"CP-SAT, published runs per machine",MAQ120,Sublimation,572
+"CP-SAT, published runs per machine",MAQ120,Anti-Shrinkage,581
+"CP-SAT, published runs per machine",MAQ120,Sublimation,588
+"CP-SAT, published runs per machine",MAQ120,Anti-Shrinkage,592
+"CP-SAT, published runs per machine",MAQ120,Anti-Shrinkage,604
+"CP-SAT, published runs per machine",MAQ120,Ironing,611
+"CP-SAT, published runs per machine",MAQ120,Sublimation,620
+"CP-SAT, published runs per machine",MAQ120,Sublimation,627
+"CP-SAT, published runs per machine",MAQ120,Sublimation,631
+"CP-SAT, published runs per machine",MAQ120,Sublimation,635
+"CP-SAT, published runs per machine",MAQ120,Sublimation,642
+"CP-SAT, published runs per machine",MAQ120,Sublimation,646
+"CP-SAT, published runs per machine",MAQ120,Sublimation,651
+"CP-SAT, published runs per machine",MAQ120,Sublimation,655
+"CP-SAT, published runs per machine",MAQ120,Sublimation,660
+"CP-SAT, published runs per machine",MAQ120,Sublimation,664
+"CP-SAT, published runs per machine",MAQ120,Sublimation,669
+"CP-SAT, published runs per machine",MAQ120,Sublimation,673
+"CP-SAT, published runs per machine",MAQ120,Sublimation,678
+"CP-SAT, published runs per machine",MAQ120,Anti-Shrinkage,682
+"CP-SAT, published runs per machine",MAQ120,Ironing,689
+"CP-SAT, published runs per machine",MAQ120,Sublimation,699
+"CP-SAT, published runs per machine",MAQ120,Anti-Shrinkage,704
+"CP-SAT, published runs per machine",MAQ120,Ironing,711
+"CP-SAT, published runs per machine",MAQ120,Sublimation,720
+"CP-SAT, published runs per machine",MAQ120,Sublimation,724
+"CP-SAT, published runs per machine",MAQ120,Anti-Shrinkage,728
+"CP-SAT, published runs per machine",MAQ120,Anti-Shrinkage,735
+"CP-SAT, published runs per machine",MAQ120,Ironing,780
+"CP-SAT, published runs per machine",MAQ120,Sublimation,790
+"CP-SAT, published runs per machine",MAQ120,Anti-Shrinkage,794
+"CP-SAT, published runs per machine",MAQ120,Ironing,801
+"CP-SAT, published runs per machine",MAQ120,Ironing,811
+"CP-SAT, published runs per machine",MAQ120,Ironing,820
+"CP-SAT, published runs per machine",MAQ120,Ironing,829
+"CP-SAT, published runs per machine",MAQ120,Sublimation,839
+"CP-SAT, published runs per machine",MAQ120,Sublimation,843
+"CP-SAT, published runs per machine",MAQ120,Anti-Shrinkage,847
+"CP-SAT, published runs per machine",MAQ120,Ironing,857
+"CP-SAT, published runs per machine",MAQ120,Ironing,866
+"CP-SAT, published runs per machine",MAQ120,Sublimation,875
+"CP-SAT, published runs per machine",MAQ120,Anti-Shrinkage,879
+"CP-SAT, published runs per machine",MAQ120,Anti-Shrinkage,886
+"CP-SAT, published runs per machine",MAQ120,Anti-Shrinkage,893
+"CP-SAT, published runs per machine",MAQ120,Anti-Shrinkage,901
+"CP-SAT, published runs per machine",MAQ120,Ironing,908
+"CP-SAT, published runs per machine",MAQ120,Anti-Shrinkage,919
+"CP-SAT, published runs per machine",MAQ120,Anti-Shrinkage,926
+"CP-SAT, published runs per machine",MAQ120,Anti-Shrinkage,960
+"CP-SAT, published runs per machine",MAQ120,Ironing,971
+"CP-SAT, published runs per machine",MAQ120,Ironing,981
+"CP-SAT, published runs per machine",MAQ120,Ironing,990
+"CP-SAT, published runs per machine",MAQ120,Anti-Shrinkage,1000
+"CP-SAT, published runs per machine",MAQ120,Sublimation,1007
+"CP-SAT, published runs per machine",MAQ120,Ironing,1011
+"CP-SAT, published runs per machine",MAQ120,Anti-Shrinkage,1023
+"CP-SAT, published runs per machine",MAQ120,Ironing,1030
+"CP-SAT, published runs per machine",MAQ120,Sublimation,1040
+"CP-SAT, published runs per machine",MAQ120,Sublimation,1044
+"CP-SAT, published runs per machine",MAQ120,Sublimation,1051
+"CP-SAT, published runs per machine",MAQ120,Sublimation,1055
+"CP-SAT, published runs per machine",MAQ120,Anti-Shrinkage,1063
+"CP-SAT, published runs per machine",MAQ120,Sublimation,1070
+"CP-SAT, published runs per machine",MAQ120,Ironing,1074
+"CP-SAT, published runs per machine",MAQ120,Anti-Shrinkage,1083
+"CP-SAT, published runs per machine",MAQ120,Anti-Shrinkage,1091
+"CP-SAT, published runs per machine",MAQ120,Anti-Shrinkage,1101
+"CP-SAT, published runs per machine",MAQ120,Ironing,1108
+"CP-SAT, published runs per machine",MAQ120,Anti-Shrinkage,1117
+"Simple rule, free machine choice",MAQ118,Harden[1],23
+"Simple rule, free machine choice",MAQ118,Harden[0.5],37
+"Simple rule, free machine choice",MAQ118,Harden[0.5],58
+"Simple rule, free machine choice",MAQ118,Harden[0.5],63
+"Simple rule, free machine choice",MAQ118,Harden[1],70
+"Simple rule, free machine choice",MAQ118,Harden[0.5],83
+"Simple rule, free machine choice",MAQ118,Harden[1],105
+"Simple rule, free machine choice",MAQ118,Harden[1],118
+"Simple rule, free machine choice",MAQ118,Harden[0.5],131
+"Simple rule, free machine choice",MAQ118,Harden[0.5],220
+"Simple rule, free machine choice",MAQ118,Harden[0.5],227
+"Simple rule, free machine choice",MAQ118,Ironing,243
+"Simple rule, free machine choice",MAQ118,Harden[0.5],256
+"Simple rule, free machine choice",MAQ118,Harden[0.5],261
+"Simple rule, free machine choice",MAQ118,Harden[1],268
+"Simple rule, free machine choice",MAQ118,Harden[0.5],277
+"Simple rule, free machine choice",MAQ118,Harden[1],282
+"Simple rule, free machine choice",MAQ118,Ironing,293
+"Simple rule, free machine choice",MAQ118,Harden[0.5],309
+"Simple rule, free machine choice",MAQ118,Harden[0.5],316
+"Simple rule, free machine choice",MAQ118,Harden[0.5],325
+"Simple rule, free machine choice",MAQ118,Harden[0.5],398
+"Simple rule, free machine choice",MAQ118,Harden[1],409
+"Simple rule, free machine choice",MAQ118,Harden[1],435
+"Simple rule, free machine choice",MAQ118,Harden[2],446
+"Simple rule, free machine choice",MAQ118,Harden[1],469
+"Simple rule, free machine choice",MAQ118,Harden[1],485
+"Simple rule, free machine choice",MAQ118,Harden[0.5],499
+"Simple rule, free machine choice",MAQ118,Harden[0.5],507
+"Simple rule, free machine choice",MAQ118,Harden[0.5],516
+"Simple rule, free machine choice",MAQ118,Harden[0.5],523
+"Simple rule, free machine choice",MAQ118,Harden[0.5],606
+"Simple rule, free machine choice",MAQ118,Harden[1],622
+"Simple rule, free machine choice",MAQ118,Harden[2],631
+"Simple rule, free machine choice",MAQ118,Harden[2],654
+"Simple rule, free machine choice",MAQ118,Harden[1],677
+"Simple rule, free machine choice",MAQ118,Harden[0.5],687
+"Simple rule, free machine choice",MAQ118,Harden[0.5],702
+"Simple rule, free machine choice",MAQ118,Harden[1],792
+"Simple rule, free machine choice",MAQ118,Harden[1],803
+"Simple rule, free machine choice",MAQ118,Harden[1],813
+"Simple rule, free machine choice",MAQ118,Ironing,822
+"Simple rule, free machine choice",MAQ118,Harden[1],834
+"Simple rule, free machine choice",MAQ118,Ironing,843
+"Simple rule, free machine choice",MAQ118,Ironing,855
+"Simple rule, free machine choice",MAQ118,Harden[0.5],870
+"Simple rule, free machine choice",MAQ118,Ironing,877
+"Simple rule, free machine choice",MAQ118,Harden[0.5],894
+"Simple rule, free machine choice",MAQ118,Harden[0.5],903
+"Simple rule, free machine choice",MAQ118,Harden[1],1000
+"Simple rule, free machine choice",MAQ118,Harden[0.5],1015
+"Simple rule, free machine choice",MAQ118,Harden[1],1024
+"Simple rule, free machine choice",MAQ118,Ironing,1034
+"Simple rule, free machine choice",MAQ118,Ironing,1047
+"Simple rule, free machine choice",MAQ118,Harden[1],1059
+"Simple rule, free machine choice",MAQ118,Harden[1],1070
+"Simple rule, free machine choice",MAQ118,Harden[0.5],1092
+"Simple rule, free machine choice",MAQ119,Harden[1],14
+"Simple rule, free machine choice",MAQ119,Harden[1],32
+"Simple rule, free machine choice",MAQ119,Harden[1],49
+"Simple rule, free machine choice",MAQ119,Harden[1],68
+"Simple rule, free machine choice",MAQ119,Ironing,88
+"Simple rule, free machine choice",MAQ119,Harden[1],97
+"Simple rule, free machine choice",MAQ119,Harden[1],114
+"Simple rule, free machine choice",MAQ119,Harden[1],135
+"Simple rule, free machine choice",MAQ119,Harden[1],151
+"Simple rule, free machine choice",MAQ119,Harden[1],168
+"Simple rule, free machine choice",MAQ119,Harden[1],205
+"Simple rule, free machine choice",MAQ119,Harden[1.5],229
+"Simple rule, free machine choice",MAQ119,Harden[1.5],254
+"Simple rule, free machine choice",MAQ119,Harden[1.5],279
+"Simple rule, free machine choice",MAQ119,Harden[1],304
+"Simple rule, free machine choice",MAQ119,Harden[1],320
+"Simple rule, free machine choice",MAQ119,Harden[1],336
+"Simple rule, free machine choice",MAQ119,Harden[1],352
+"Simple rule, free machine choice",MAQ119,Harden[1],368
+"Simple rule, free machine choice",MAQ119,Harden[1],388
+"Simple rule, free machine choice",MAQ119,Harden[1],404
+"Simple rule, free machine choice",MAQ119,Harden[1.5],420
+"Simple rule, free machine choice",MAQ119,Harden[1.5],445
+"Simple rule, free machine choice",MAQ119,Harden[1.5],470
+"Simple rule, free machine choice",MAQ119,Harden[1],495
+"Simple rule, free machine choice",MAQ119,Harden[1],511
+"Simple rule, free machine choice",MAQ119,Harden[1],527
+"Simple rule, free machine choice",MAQ119,Harden[1],543
+"Simple rule, free machine choice",MAQ119,Harden[1],559
+"Simple rule, free machine choice",MAQ119,Harden[1],576
+"Simple rule, free machine choice",MAQ119,Ironing,597
+"Simple rule, free machine choice",MAQ119,Harden[1.5],611
+"Simple rule, free machine choice",MAQ119,Harden[1.5],636
+"Simple rule, free machine choice",MAQ119,Ironing,661
+"Simple rule, free machine choice",MAQ119,Harden[1],674
+"Simple rule, free machine choice",MAQ119,Ironing,690
+"Simple rule, free machine choice",MAQ119,Ironing,704
+"Simple rule, free machine choice",MAQ119,Harden[1],713
+"Simple rule, free machine choice",MAQ119,Harden[1],729
+"Simple rule, free machine choice",MAQ119,Harden[1],745
+"Simple rule, free machine choice",MAQ119,Harden[1],768
+"Simple rule, free machine choice",MAQ119,Harden[1],784
+"Simple rule, free machine choice",MAQ119,Harden[1],801
+"Simple rule, free machine choice",MAQ119,Harden[1],821
+"Simple rule, free machine choice",MAQ119,Ironing,837
+"Simple rule, free machine choice",MAQ119,Harden[1],846
+"Simple rule, free machine choice",MAQ119,Ironing,865
+"Simple rule, free machine choice",MAQ119,Harden[1],874
+"Simple rule, free machine choice",MAQ119,Harden[1],890
+"Simple rule, free machine choice",MAQ119,Harden[1],906
+"Simple rule, free machine choice",MAQ119,Harden[1],922
+"Simple rule, free machine choice",MAQ119,Harden[1],938
+"Simple rule, free machine choice",MAQ119,Harden[1],960
+"Simple rule, free machine choice",MAQ119,Harden[1],976
+"Simple rule, free machine choice",MAQ119,Harden[1],992
+"Simple rule, free machine choice",MAQ119,Ironing,1008
+"Simple rule, free machine choice",MAQ119,Harden[1],1019
+"Simple rule, free machine choice",MAQ119,Harden[1],1041
+"Simple rule, free machine choice",MAQ119,Ironing,1057
+"Simple rule, free machine choice",MAQ119,Ironing,1066
+"Simple rule, free machine choice",MAQ119,Ironing,1078
+"Simple rule, free machine choice",MAQ119,Harden[1],1087
+"Simple rule, free machine choice",MAQ119,Harden[1],1103
+"Simple rule, free machine choice",MAQ119,Harden[1],1119
+"Simple rule, free machine choice",MAQ119,Harden[1],1135
+"Simple rule, free machine choice",MAQ120,Sublimation,1
+"Simple rule, free machine choice",MAQ120,Ironing,5
+"Simple rule, free machine choice",MAQ120,Sublimation,16
+"Simple rule, free machine choice",MAQ120,Anti-Shrinkage,20
+"Simple rule, free machine choice",MAQ120,Anti-Shrinkage,27
+"Simple rule, free machine choice",MAQ120,Anti-Shrinkage,34
+"Simple rule, free machine choice",MAQ120,Anti-Shrinkage,41
+"Simple rule, free machine choice",MAQ120,Sublimation,49
+"Simple rule, free machine choice",MAQ120,Anti-Shrinkage,53
+"Simple rule, free machine choice",MAQ120,Anti-Shrinkage,60
+"Simple rule, free machine choice",MAQ120,Anti-Shrinkage,70
+"Simple rule, free machine choice",MAQ120,Anti-Shrinkage,79
+"Simple rule, free machine choice",MAQ120,Anti-Shrinkage,86
+"Simple rule, free machine choice",MAQ120,Anti-Shrinkage,93
+"Simple rule, free machine choice",MAQ120,Anti-Shrinkage,100
+"Simple rule, free machine choice",MAQ120,Anti-Shrinkage,107
+"Simple rule, free machine choice",MAQ120,Sublimation,114
+"Simple rule, free machine choice",MAQ120,Anti-Shrinkage,118
+"Simple rule, free machine choice",MAQ120,Anti-Shrinkage,127
+"Simple rule, free machine choice",MAQ120,Sublimation,135
+"Simple rule, free machine choice",MAQ120,Anti-Shrinkage,139
+"Simple rule, free machine choice",MAQ120,Ironing,146
+"Simple rule, free machine choice",MAQ120,Ironing,155
+"Simple rule, free machine choice",MAQ120,Anti-Shrinkage,164
+"Simple rule, free machine choice",MAQ120,Sublimation,171
+"Simple rule, free machine choice",MAQ120,Sublimation,175
+"Simple rule, free machine choice",MAQ120,Anti-Shrinkage,180
+"Simple rule, free machine choice",MAQ120,Sublimation,187
+"Simple rule, free machine choice",MAQ120,Ironing,192
+"Simple rule, free machine choice",MAQ120,Sublimation,201
+"Simple rule, free machine choice",MAQ120,Ironing,205
+"Simple rule, free machine choice",MAQ120,Ironing,215
+"Simple rule, free machine choice",MAQ120,Anti-Shrinkage,224
+"Simple rule, free machine choice",MAQ120,Sublimation,232
+"Simple rule, free machine choice",MAQ120,Ironing,236
+"Simple rule, free machine choice",MAQ120,Ironing,247
+"Simple rule, free machine choice",MAQ120,Ironing,256
+"Simple rule, free machine choice",MAQ120,Ironing,266
+"Simple rule, free machine choice",MAQ120,Anti-Shrinkage,275
+"Simple rule, free machine choice",MAQ120,Sublimation,282
+"Simple rule, free machine choice",MAQ120,Ironing,286
+"Simple rule, free machine choice",MAQ120,Anti-Shrinkage,295
+"Simple rule, free machine choice",MAQ120,Sublimation,302
+"Simple rule, free machine choice",MAQ120,Anti-Shrinkage,306
+"Simple rule, free machine choice",MAQ120,Anti-Shrinkage,313
+"Simple rule, free machine choice",MAQ120,Anti-Shrinkage,322
+"Simple rule, free machine choice",MAQ120,Anti-Shrinkage,329
+"Simple rule, free machine choice",MAQ120,Sublimation,336
+"Simple rule, free machine choice",MAQ120,Anti-Shrinkage,340
+"Simple rule, free machine choice",MAQ120,Anti-Shrinkage,347
+"Simple rule, free machine choice",MAQ120,Anti-Shrinkage,354
+"Simple rule, free machine choice",MAQ120,Sublimation,361
+"Simple rule, free machine choice",MAQ120,Sublimation,365
+"Simple rule, free machine choice",MAQ120,Anti-Shrinkage,372
+"Simple rule, free machine choice",MAQ120,Sublimation,379
+"Simple rule, free machine choice",MAQ120,Ironing,386
+"Simple rule, free machine choice",MAQ120,Anti-Shrinkage,395
+"Simple rule, free machine choice",MAQ120,Sublimation,405
+"Simple rule, free machine choice",MAQ120,Ironing,410
+"Simple rule, free machine choice",MAQ120,Anti-Shrinkage,419
+"Simple rule, free machine choice",MAQ120,Ironing,426
+"Simple rule, free machine choice",MAQ120,Ironing,435
+"Simple rule, free machine choice",MAQ120,Ironing,444
+"Simple rule, free machine choice",MAQ120,Ironing,458
+"Simple rule, free machine choice",MAQ120,Anti-Shrinkage,467
+"Simple rule, free machine choice",MAQ120,Ironing,476
+"Simple rule, free machine choice",MAQ120,Anti-Shrinkage,488
+"Simple rule, free machine choice",MAQ120,Ironing,495
+"Simple rule, free machine choice",MAQ120,Anti-Shrinkage,504
+"Simple rule, free machine choice",MAQ120,Anti-Shrinkage,513
+"Simple rule, free machine choice",MAQ120,Anti-Shrinkage,520
+"Simple rule, free machine choice",MAQ120,Sublimation,527
+"Simple rule, free machine choice",MAQ120,Anti-Shrinkage,531
+"Simple rule, free machine choice",MAQ120,Anti-Shrinkage,538
+"Simple rule, free machine choice",MAQ120,Anti-Shrinkage,545
+"Simple rule, free machine choice",MAQ120,Anti-Shrinkage,552
+"Simple rule, free machine choice",MAQ120,Sublimation,559
+"Simple rule, free machine choice",MAQ120,Anti-Shrinkage,564
+"Simple rule, free machine choice",MAQ120,Sublimation,571
+"Simple rule, free machine choice",MAQ120,Sublimation,576
+"Simple rule, free machine choice",MAQ120,Anti-Shrinkage,581
+"Simple rule, free machine choice",MAQ120,Ironing,588
+"Simple rule, free machine choice",MAQ120,Sublimation,597
+"Simple rule, free machine choice",MAQ120,Ironing,601
+"Simple rule, free machine choice",MAQ120,Anti-Shrinkage,610
+"Simple rule, free machine choice",MAQ120,Ironing,617
+"Simple rule, free machine choice",MAQ120,Anti-Shrinkage,626
+"Simple rule, free machine choice",MAQ120,Ironing,633
+"Simple rule, free machine choice",MAQ120,Ironing,648
+"Simple rule, free machine choice",MAQ120,Ironing,658
+"Simple rule, free machine choice",MAQ120,Ironing,668
+"Simple rule, free machine choice",MAQ120,Ironing,678
+"Simple rule, free machine choice",MAQ120,Ironing,690
+"Simple rule, free machine choice",MAQ120,Anti-Shrinkage,699
+"Simple rule, free machine choice",MAQ120,Anti-Shrinkage,706
+"Simple rule, free machine choice",MAQ120,Ironing,715
+"Simple rule, free machine choice",MAQ120,Anti-Shrinkage,724
+"Simple rule, free machine choice",MAQ120,Ironing,731
+"Simple rule, free machine choice",MAQ120,Anti-Shrinkage,740
+"Simple rule, free machine choice",MAQ120,Sublimation,747
+"Simple rule, free machine choice",MAQ120,Sublimation,751
+"Simple rule, free machine choice",MAQ120,Ironing,756
+"Simple rule, free machine choice",MAQ120,Sublimation,768
+"Simple rule, free machine choice",MAQ120,Sublimation,772
+"Simple rule, free machine choice",MAQ120,Sublimation,776
+"Simple rule, free machine choice",MAQ120,Ironing,781
+"Simple rule, free machine choice",MAQ120,Ironing,790
+"Simple rule, free machine choice",MAQ120,Ironing,801
+"Simple rule, free machine choice",MAQ120,Anti-Shrinkage,810
+"Simple rule, free machine choice",MAQ120,Ironing,817
+"Simple rule, free machine choice",MAQ120,Ironing,828
+"Simple rule, free machine choice",MAQ120,Ironing,840
+"Simple rule, free machine choice",MAQ120,Ironing,850
+"Simple rule, free machine choice",MAQ120,Ironing,859
+"Simple rule, free machine choice",MAQ120,Ironing,868
+"Simple rule, free machine choice",MAQ120,Ironing,878
+"Simple rule, free machine choice",MAQ120,Sublimation,887
+"Simple rule, free machine choice",MAQ120,Ironing,891
+"Simple rule, free machine choice",MAQ120,Anti-Shrinkage,900
+"Simple rule, free machine choice",MAQ120,Ironing,908
+"Simple rule, free machine choice",MAQ120,Ironing,917
+"Simple rule, free machine choice",MAQ120,Anti-Shrinkage,926
+"Simple rule, free machine choice",MAQ120,Sublimation,933
+"Simple rule, free machine choice",MAQ120,Anti-Shrinkage,937
+"Simple rule, free machine choice",MAQ120,Sublimation,944
+"Simple rule, free machine choice",MAQ120,Anti-Shrinkage,948
+"Simple rule, free machine choice",MAQ120,Sublimation,955
+"Simple rule, free machine choice",MAQ120,Anti-Shrinkage,960
+"Simple rule, free machine choice",MAQ120,Anti-Shrinkage,967
+"Simple rule, free machine choice",MAQ120,Sublimation,974
+"Simple rule, free machine choice",MAQ120,Sublimation,978
+"Simple rule, free machine choice",MAQ120,Ironing,982
+"Simple rule, free machine choice",MAQ120,Ironing,994
+"Simple rule, free machine choice",MAQ120,Anti-Shrinkage,1003
+"Simple rule, free machine choice",MAQ120,Sublimation,1010
+"Simple rule, free machine choice",MAQ120,Ironing,1016
+"Simple rule, free machine choice",MAQ120,Ironing,1025
+"Simple rule, free machine choice",MAQ120,Anti-Shrinkage,1035
+"Simple rule, free machine choice",MAQ120,Ironing,1042
+"Simple rule, free machine choice",MAQ120,Sublimation,1053
+"Simple rule, free machine choice",MAQ120,Ironing,1057
+"Simple rule, free machine choice",MAQ120,Ironing,1067
+"Simple rule, free machine choice",MAQ120,Ironing,1078
+"Simple rule, free machine choice",MAQ120,Anti-Shrinkage,1089
+"Simple rule, free machine choice",MAQ120,Anti-Shrinkage,1096
+"Simple rule, free machine choice",MAQ120,Sublimation,1103
+"Simple rule, free machine choice",MAQ120,Anti-Shrinkage,1107
+"Simple rule, free machine choice",MAQ120,Anti-Shrinkage,1114
+"Simple rule, free machine choice",MAQ120,Anti-Shrinkage,1121
+"Simple rule, free machine choice",MAQ120,Sublimation,1128
+"Simple rule, free machine choice",MAQ120,Sublimation,1140
+"Simple rule, free machine choice",MAQ120,Sublimation,1144
+"Simple rule, free machine choice",MAQ120,Sublimation,1148
+"CP-SAT, free machine choice",MAQ118,Harden[0.5],28
+"CP-SAT, free machine choice",MAQ118,Harden[0.5],113
+"CP-SAT, free machine choice",MAQ118,Harden[0.5],121
+"CP-SAT, free machine choice",MAQ118,Harden[0.5],217
+"CP-SAT, free machine choice",MAQ118,Harden[0.5],222
+"CP-SAT, free machine choice",MAQ118,Harden[0.5],227
+"CP-SAT, free machine choice",MAQ118,Harden[1.5],242
+"CP-SAT, free machine choice",MAQ118,Harden[1],257
+"CP-SAT, free machine choice",MAQ118,Harden[1],266
+"CP-SAT, free machine choice",MAQ118,Harden[1],276
+"CP-SAT, free machine choice",MAQ118,Harden[1.5],287
+"CP-SAT, free machine choice",MAQ118,Harden[0.5],304
+"CP-SAT, free machine choice",MAQ118,Harden[0.5],309
+"CP-SAT, free machine choice",MAQ118,Harden[0.5],314
+"CP-SAT, free machine choice",MAQ118,Harden[0.5],320
+"CP-SAT, free machine choice",MAQ118,Harden[0.5],326
+"CP-SAT, free machine choice",MAQ118,Harden[0.5],405
+"CP-SAT, free machine choice",MAQ118,Ironing,417
+"CP-SAT, free machine choice",MAQ118,Harden[1.5],430
+"CP-SAT, free machine choice",MAQ118,Harden[1.5],446
+"CP-SAT, free machine choice",MAQ118,Harden[1],461
+"CP-SAT, free machine choice",MAQ118,Harden[1],470
+"CP-SAT, free machine choice",MAQ118,Harden[1.5],480
+"CP-SAT, free machine choice",MAQ118,Ironing,497
+"CP-SAT, free machine choice",MAQ118,Harden[0.5],509
+"CP-SAT, free machine choice",MAQ118,Harden[0.5],515
+"CP-SAT, free machine choice",MAQ118,Ironing,599
+"CP-SAT, free machine choice",MAQ118,Harden[0.5],611
+"CP-SAT, free machine choice",MAQ118,Harden[1.5],620
+"CP-SAT, free machine choice",MAQ118,Harden[1],636
+"CP-SAT, free machine choice",MAQ118,Harden[1],645
+"CP-SAT, free machine choice",MAQ118,Harden[2],654
+"CP-SAT, free machine choice",MAQ118,Harden[0.5],677
+"CP-SAT, free machine choice",MAQ118,Harden[0.5],683
+"CP-SAT, free machine choice",MAQ118,Harden[2],798
+"CP-SAT, free machine choice",MAQ118,Harden[1],821
+"CP-SAT, free machine choice",MAQ118,Harden[1],830
+"CP-SAT, free machine choice",MAQ118,Harden[1],839
+"CP-SAT, free machine choice",MAQ118,Harden[1],848
+"CP-SAT, free machine choice",MAQ118,Harden[1.5],857
+"CP-SAT, free machine choice",MAQ118,Harden[0.5],872
+"CP-SAT, free machine choice",MAQ118,Ironing,878
+"CP-SAT, free machine choice",MAQ118,Harden[0.5],893
+"CP-SAT, free machine choice",MAQ118,Harden[0.5],898
+"CP-SAT, free machine choice",MAQ118,Harden[0.5],1000
+"CP-SAT, free machine choice",MAQ118,Harden[0.5],1007
+"CP-SAT, free machine choice",MAQ118,Harden[0.5],1013
+"CP-SAT, free machine choice",MAQ118,Harden[0.5],1018
+"CP-SAT, free machine choice",MAQ118,Ironing,1030
+"CP-SAT, free machine choice",MAQ118,Harden[1],1043
+"CP-SAT, free machine choice",MAQ118,Harden[1],1052
+"CP-SAT, free machine choice",MAQ118,Harden[2],1061
+"CP-SAT, free machine choice",MAQ118,Harden[0.5],1091
+"CP-SAT, free machine choice",MAQ118,Harden[0.5],1096
+"CP-SAT, free machine choice",MAQ119,Harden[1],1
+"CP-SAT, free machine choice",MAQ119,Harden[1],18
+"CP-SAT, free machine choice",MAQ119,Harden[1],34
+"CP-SAT, free machine choice",MAQ119,Ironing,57
+"CP-SAT, free machine choice",MAQ119,Harden[1],66
+"CP-SAT, free machine choice",MAQ119,Harden[1],82
+"CP-SAT, free machine choice",MAQ119,Harden[1],98
+"CP-SAT, free machine choice",MAQ119,Harden[1],115
+"CP-SAT, free machine choice",MAQ119,Harden[1],135
+"CP-SAT, free machine choice",MAQ119,Harden[1],152
+"CP-SAT, free machine choice",MAQ119,Harden[1],168
+"CP-SAT, free machine choice",MAQ119,Harden[1],193
+"CP-SAT, free machine choice",MAQ119,Harden[1],209
+"CP-SAT, free machine choice",MAQ119,Harden[1.5],229
+"CP-SAT, free machine choice",MAQ119,Ironing,255
+"CP-SAT, free machine choice",MAQ119,Ironing,264
+"CP-SAT, free machine choice",MAQ119,Ironing,273
+"CP-SAT, free machine choice",MAQ119,Harden[1],286
+"CP-SAT, free machine choice",MAQ119,Harden[1],302
+"CP-SAT, free machine choice",MAQ119,Harden[1],318
+"CP-SAT, free machine choice",MAQ119,Harden[1],335
+"CP-SAT, free machine choice",MAQ119,Harden[1],351
+"CP-SAT, free machine choice",MAQ119,Harden[1],368
+"CP-SAT, free machine choice",MAQ119,Harden[1],389
+"CP-SAT, free machine choice",MAQ119,Harden[1],411
+"CP-SAT, free machine choice",MAQ119,Harden[1],428
+"CP-SAT, free machine choice",MAQ119,Ironing,444
+"CP-SAT, free machine choice",MAQ119,Ironing,454
+"CP-SAT, free machine choice",MAQ119,Harden[1],463
+"CP-SAT, free machine choice",MAQ119,Harden[1],479
+"CP-SAT, free machine choice",MAQ119,Harden[1],495
+"CP-SAT, free machine choice",MAQ119,Harden[1],511
+"CP-SAT, free machine choice",MAQ119,Harden[1],527
+"CP-SAT, free machine choice",MAQ119,Harden[1],543
+"CP-SAT, free machine choice",MAQ119,Harden[1],559
+"CP-SAT, free machine choice",MAQ119,Harden[1],576
+"CP-SAT, free machine choice",MAQ119,Harden[1],597
+"CP-SAT, free machine choice",MAQ119,Harden[1],613
+"CP-SAT, free machine choice",MAQ119,Ironing,629
+"CP-SAT, free machine choice",MAQ119,Ironing,639
+"CP-SAT, free machine choice",MAQ119,Ironing,648
+"CP-SAT, free machine choice",MAQ119,Harden[1],658
+"CP-SAT, free machine choice",MAQ119,Ironing,674
+"CP-SAT, free machine choice",MAQ119,Ironing,686
+"CP-SAT, free machine choice",MAQ119,Ironing,695
+"CP-SAT, free machine choice",MAQ119,Ironing,705
+"CP-SAT, free machine choice",MAQ119,Harden[1],716
+"CP-SAT, free machine choice",MAQ119,Harden[1],732
+"CP-SAT, free machine choice",MAQ119,Harden[1],750
+"CP-SAT, free machine choice",MAQ119,Harden[1],770
+"CP-SAT, free machine choice",MAQ119,Ironing,789
+"CP-SAT, free machine choice",MAQ119,Harden[1],801
+"CP-SAT, free machine choice",MAQ119,Ironing,818
+"CP-SAT, free machine choice",MAQ119,Ironing,827
+"CP-SAT, free machine choice",MAQ119,Ironing,836
+"CP-SAT, free machine choice",MAQ119,Ironing,845
+"CP-SAT, free machine choice",MAQ119,Harden[1],856
+"CP-SAT, free machine choice",MAQ119,Harden[1],874
+"CP-SAT, free machine choice",MAQ119,Harden[1],890
+"CP-SAT, free machine choice",MAQ119,Harden[1],906
+"CP-SAT, free machine choice",MAQ119,Harden[1],936
+"CP-SAT, free machine choice",MAQ119,Harden[1],960
+"CP-SAT, free machine choice",MAQ119,Harden[1],976
+"CP-SAT, free machine choice",MAQ119,Harden[1],993
+"CP-SAT, free machine choice",MAQ119,Harden[1],1009
+"CP-SAT, free machine choice",MAQ119,Harden[1],1025
+"CP-SAT, free machine choice",MAQ119,Harden[1],1041
+"CP-SAT, free machine choice",MAQ119,Harden[1],1060
+"CP-SAT, free machine choice",MAQ119,Ironing,1077
+"CP-SAT, free machine choice",MAQ119,Harden[1],1086
+"CP-SAT, free machine choice",MAQ119,Harden[1],1103
+"CP-SAT, free machine choice",MAQ119,Harden[1],1119
+"CP-SAT, free machine choice",MAQ119,Harden[1],1135
+"CP-SAT, free machine choice",MAQ120,Ironing,4
+"CP-SAT, free machine choice",MAQ120,Anti-Shrinkage,13
+"CP-SAT, free machine choice",MAQ120,Sublimation,20
+"CP-SAT, free machine choice",MAQ120,Anti-Shrinkage,24
+"CP-SAT, free machine choice",MAQ120,Anti-Shrinkage,31
+"CP-SAT, free machine choice",MAQ120,Anti-Shrinkage,38
+"CP-SAT, free machine choice",MAQ120,Ironing,45
+"CP-SAT, free machine choice",MAQ120,Anti-Shrinkage,54
+"CP-SAT, free machine choice",MAQ120,Ironing,62
+"CP-SAT, free machine choice",MAQ120,Sublimation,71
+"CP-SAT, free machine choice",MAQ120,Sublimation,75
+"CP-SAT, free machine choice",MAQ120,Anti-Shrinkage,79
+"CP-SAT, free machine choice",MAQ120,Ironing,86
+"CP-SAT, free machine choice",MAQ120,Anti-Shrinkage,95
+"CP-SAT, free machine choice",MAQ120,Anti-Shrinkage,102
+"CP-SAT, free machine choice",MAQ120,Anti-Shrinkage,109
+"CP-SAT, free machine choice",MAQ120,Anti-Shrinkage,118
+"CP-SAT, free machine choice",MAQ120,Anti-Shrinkage,125
+"CP-SAT, free machine choice",MAQ120,Anti-Shrinkage,132
+"CP-SAT, free machine choice",MAQ120,Anti-Shrinkage,139
+"CP-SAT, free machine choice",MAQ120,Anti-Shrinkage,146
+"CP-SAT, free machine choice",MAQ120,Anti-Shrinkage,158
+"CP-SAT, free machine choice",MAQ120,Anti-Shrinkage,184
+"CP-SAT, free machine choice",MAQ120,Ironing,196
+"CP-SAT, free machine choice",MAQ120,Sublimation,205
+"CP-SAT, free machine choice",MAQ120,Ironing,211
+"CP-SAT, free machine choice",MAQ120,Sublimation,220
+"CP-SAT, free machine choice",MAQ120,Anti-Shrinkage,224
+"CP-SAT, free machine choice",MAQ120,Ironing,231
+"CP-SAT, free machine choice",MAQ120,Ironing,240
+"CP-SAT, free machine choice",MAQ120,Sublimation,249
+"CP-SAT, free machine choice",MAQ120,Ironing,253
+"CP-SAT, free machine choice",MAQ120,Sublimation,262
+"CP-SAT, free machine choice",MAQ120,Ironing,267
+"CP-SAT, free machine choice",MAQ120,Ironing,276
+"CP-SAT, free machine choice",MAQ120,Ironing,285
+"CP-SAT, free machine choice",MAQ120,Sublimation,294
+"CP-SAT, free machine choice",MAQ120,Ironing,298
+"CP-SAT, free machine choice",MAQ120,Sublimation,307
+"CP-SAT, free machine choice",MAQ120,Sublimation,311
+"CP-SAT, free machine choice",MAQ120,Anti-Shrinkage,315
+"CP-SAT, free machine choice",MAQ120,Ironing,322
+"CP-SAT, free machine choice",MAQ120,Anti-Shrinkage,331
+"CP-SAT, free machine choice",MAQ120,Anti-Shrinkage,339
+"CP-SAT, free machine choice",MAQ120,Anti-Shrinkage,346
+"CP-SAT, free machine choice",MAQ120,Anti-Shrinkage,353
+"CP-SAT, free machine choice",MAQ120,Anti-Shrinkage,377
+"CP-SAT, free machine choice",MAQ120,Ironing,386
+"CP-SAT, free machine choice",MAQ120,Anti-Shrinkage,395
+"CP-SAT, free machine choice",MAQ120,Ironing,402
+"CP-SAT, free machine choice",MAQ120,Sublimation,412
+"CP-SAT, free machine choice",MAQ120,Ironing,416
+"CP-SAT, free machine choice",MAQ120,Sublimation,425
+"CP-SAT, free machine choice",MAQ120,Sublimation,429
+"CP-SAT, free machine choice",MAQ120,Sublimation,433
+"CP-SAT, free machine choice",MAQ120,Sublimation,437
+"CP-SAT, free machine choice",MAQ120,Ironing,442
+"CP-SAT, free machine choice",MAQ120,Sublimation,451
+"CP-SAT, free machine choice",MAQ120,Sublimation,455
+"CP-SAT, free machine choice",MAQ120,Ironing,459
+"CP-SAT, free machine choice",MAQ120,Ironing,468
+"CP-SAT, free machine choice",MAQ120,Ironing,478
+"CP-SAT, free machine choice",MAQ120,Sublimation,487
+"CP-SAT, free machine choice",MAQ120,Anti-Shrinkage,491
+"CP-SAT, free machine choice",MAQ120,Ironing,498
+"CP-SAT, free machine choice",MAQ120,Sublimation,507
+"CP-SAT, free machine choice",MAQ120,Sublimation,512
+"CP-SAT, free machine choice",MAQ120,Sublimation,516
+"CP-SAT, free machine choice",MAQ120,Sublimation,520
+"CP-SAT, free machine choice",MAQ120,Anti-Shrinkage,524
+"CP-SAT, free machine choice",MAQ120,Anti-Shrinkage,531
+"CP-SAT, free machine choice",MAQ120,Anti-Shrinkage,538
+"CP-SAT, free machine choice",MAQ120,Anti-Shrinkage,545
+"CP-SAT, free machine choice",MAQ120,Anti-Shrinkage,552
+"CP-SAT, free machine choice",MAQ120,Anti-Shrinkage,561
+"CP-SAT, free machine choice",MAQ120,Anti-Shrinkage,568
+"CP-SAT, free machine choice",MAQ120,Sublimation,576
+"CP-SAT, free machine choice",MAQ120,Anti-Shrinkage,581
+"CP-SAT, free machine choice",MAQ120,Ironing,588
+"CP-SAT, free machine choice",MAQ120,Ironing,598
+"CP-SAT, free machine choice",MAQ120,Ironing,608
+"CP-SAT, free machine choice",MAQ120,Sublimation,617
+"CP-SAT, free machine choice",MAQ120,Sublimation,623
+"CP-SAT, free machine choice",MAQ120,Ironing,627
+"CP-SAT, free machine choice",MAQ120,Ironing,636
+"CP-SAT, free machine choice",MAQ120,Ironing,645
+"CP-SAT, free machine choice",MAQ120,Ironing,654
+"CP-SAT, free machine choice",MAQ120,Ironing,664
+"CP-SAT, free machine choice",MAQ120,Ironing,673
+"CP-SAT, free machine choice",MAQ120,Sublimation,682
+"CP-SAT, free machine choice",MAQ120,Ironing,686
+"CP-SAT, free machine choice",MAQ120,Ironing,696
+"CP-SAT, free machine choice",MAQ120,Anti-Shrinkage,705
+"CP-SAT, free machine choice",MAQ120,Anti-Shrinkage,713
+"CP-SAT, free machine choice",MAQ120,Anti-Shrinkage,720
+"CP-SAT, free machine choice",MAQ120,Anti-Shrinkage,727
+"CP-SAT, free machine choice",MAQ120,Anti-Shrinkage,734
+"CP-SAT, free machine choice",MAQ120,Anti-Shrinkage,754
+"CP-SAT, free machine choice",MAQ120,Anti-Shrinkage,761
+"CP-SAT, free machine choice",MAQ120,Ironing,780
+"CP-SAT, free machine choice",MAQ120,Ironing,789
+"CP-SAT, free machine choice",MAQ120,Anti-Shrinkage,798
+"CP-SAT, free machine choice",MAQ120,Ironing,808
+"CP-SAT, free machine choice",MAQ120,Anti-Shrinkage,817
+"CP-SAT, free machine choice",MAQ120,Sublimation,824
+"CP-SAT, free machine choice",MAQ120,Ironing,828
+"CP-SAT, free machine choice",MAQ120,Ironing,837
+"CP-SAT, free machine choice",MAQ120,Sublimation,846
+"CP-SAT, free machine choice",MAQ120,Ironing,851
+"CP-SAT, free machine choice",MAQ120,Sublimation,860
+"CP-SAT, free machine choice",MAQ120,Sublimation,864
+"CP-SAT, free machine choice",MAQ120,Ironing,868
+"CP-SAT, free machine choice",MAQ120,Ironing,877
+"CP-SAT, free machine choice",MAQ120,Sublimation,886
+"CP-SAT, free machine choice",MAQ120,Sublimation,891
+"CP-SAT, free machine choice",MAQ120,Anti-Shrinkage,895
+"CP-SAT, free machine choice",MAQ120,Anti-Shrinkage,902
+"CP-SAT, free machine choice",MAQ120,Anti-Shrinkage,909
+"CP-SAT, free machine choice",MAQ120,Anti-Shrinkage,916
+"CP-SAT, free machine choice",MAQ120,Anti-Shrinkage,923
+"CP-SAT, free machine choice",MAQ120,Anti-Shrinkage,930
+"CP-SAT, free machine choice",MAQ120,Sublimation,955
+"CP-SAT, free machine choice",MAQ120,Anti-Shrinkage,960
+"CP-SAT, free machine choice",MAQ120,Anti-Shrinkage,967
+"CP-SAT, free machine choice",MAQ120,Ironing,975
+"CP-SAT, free machine choice",MAQ120,Ironing,984
+"CP-SAT, free machine choice",MAQ120,Ironing,994
+"CP-SAT, free machine choice",MAQ120,Anti-Shrinkage,1003
+"CP-SAT, free machine choice",MAQ120,Sublimation,1010
+"CP-SAT, free machine choice",MAQ120,Sublimation,1014
+"CP-SAT, free machine choice",MAQ120,Sublimation,1018
+"CP-SAT, free machine choice",MAQ120,Anti-Shrinkage,1022
+"CP-SAT, free machine choice",MAQ120,Ironing,1029
+"CP-SAT, free machine choice",MAQ120,Sublimation,1038
+"CP-SAT, free machine choice",MAQ120,Ironing,1043
+"CP-SAT, free machine choice",MAQ120,Anti-Shrinkage,1056
+"CP-SAT, free machine choice",MAQ120,Anti-Shrinkage,1063
+"CP-SAT, free machine choice",MAQ120,Anti-Shrinkage,1073
+"CP-SAT, free machine choice",MAQ120,Ironing,1080
+"CP-SAT, free machine choice",MAQ120,Sublimation,1089
+"CP-SAT, free machine choice",MAQ120,Anti-Shrinkage,1093
+"CP-SAT, free machine choice",MAQ120,Anti-Shrinkage,1100
+"CP-SAT, free machine choice",MAQ120,Anti-Shrinkage,1107
+"CP-SAT, free machine choice",MAQ120,Anti-Shrinkage,1114
+"CP-SAT, free machine choice",MAQ120,Anti-Shrinkage,1121
+"CP-SAT, free machine choice",MAQ120,Anti-Shrinkage,1134
+"CP-SAT, free machine choice",MAQ120,Sublimation,1142
+"CP-SAT, free machine choice",MAQ120,Sublimation,1148

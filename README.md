@@ -6,7 +6,7 @@
 
 A deterministic **power-constrained job-shop scheduler** for a 3-machine auto-parts cell (**Induction Heater `M1`**, **Heat-Treatment Furnace `M2`**, **CNC Machining Center `M3`**). Using Google OR-Tools CP-SAT, it enforces hard routing, machine capacity, release-time, and 15-minute plant kW-cap constraints (including idle load and operation start-up spikes), minimizes total weighted tardiness first, and then minimizes electricity cost—supporting both fixed Time-of-Use (TOU) tariffs and real public hourly/15-minute wholesale spot-price CSVs with optional measured peak-kW demand charges.
 
-> **Simulation Notice:** All scheduling results below are **simulated** on synthetic auto-parts job sets with assumed machine power profiles. Schedules labeled `feasible` or `tardiness-feasible` hit the deterministic time limit and are **not** proven optimal; `optimal` means both steps (tardiness, then cost) were proven. `infeasible` means proven impossible for the given cap and horizon; `no-schedule` means the search ended without finding one, which proves nothing.
+> **Simulation Notice:** All scheduling results below are **simulated**. Except for the real-factory check, they use synthetic auto-parts job sets with assumed machine power profiles. Schedules labeled `feasible` or `tardiness-feasible` hit the deterministic time limit and are **not** proven optimal; `optimal` means both steps (tardiness, then cost) were proven. `infeasible` means proven impossible for the given cap and horizon; `no-schedule` means the search ended without finding one, which proves nothing.
 
 ---
 
@@ -105,6 +105,28 @@ Raw per-instance results: [`docs/results/`](docs/results/). Reproduce with `pyth
 - **Weighted tardiness is locked, the number of late jobs is not.** Two schedules with the same weighted tardiness can have different numbers of late jobs.
 - **Largest possible remaining saving** (`src/bound.py`) is how much of the bill any other schedule could still save under the same cap, blocks and tardiness limit. It combines a time-indexed energy model with the lowest peak power proven possible.
 
+## Real-factory check (public data)
+
+The studies above use synthetic job sets. This check uses real production data from a textile company that makes hang tags: 3 machines, 275 task runs, six days of electricity prices and solar power ([Zenodo 4106746](https://doi.org/10.5281/zenodo.4106746), MIT licence; [Mota et al., 2021](https://www.mdpi.com/1996-1073/14/2/462/htm)).
+
+The problem differs from the main study: it has solar power, but no due dates, power cap or demand charge. It therefore uses its own CP-SAT model. The cost calculation reproduces the published cost exactly.
+
+| Schedule | Energy cost (dataset units) | Change |
+| :--- | :---: | :---: |
+| Published (genetic algorithm, 2 hours on a laptop) | 36.42 | – |
+| Simple greedy rule, same number of runs per machine as published | 31.08 | −14.6% |
+| CP-SAT, same number of runs per machine as published | 22.39 | −38.5% |
+| Simple greedy rule, free machine choice | 19.06 | −47.7% |
+| CP-SAT, free machine choice | 10.69 | −70.6% |
+
+- **Almost half of the gain comes from machine choice:** Some tasks need far less energy on another machine that the dataset also allows.
+- **With free machine choice, the simple rule alone gets two thirds of the gain.** A large part of it therefore shows that the published schedule left room for improvement, not how good CP-SAT is.
+- **Not proven optimal:** The search was still improving slowly when it stopped. The proven lower limits are 16.81 with the published runs per machine and 5.45 with free machine choice.
+- **One measurement looks unusual:** `Harden[1]` uses five times less energy on `MAQ119` than on `MAQ118`, with zero power for more than half of the run. If that reading is wrong, the saving with free machine choice is smaller.
+- **Use the percentages, not the amounts:** The power values appear to be watts but are priced as watt-hours per 5 minutes, which would make all costs 12 times too high.
+
+Reproduce with `python scripts/run_factory_case.py --workers 10` (6 minutes on a 6-core PC). The schedules are in [`docs/results/`](docs/results/).
+
 ## Example Schedule (one 3-day block, December 2026 prices)
 
 ![Price-Blind vs. Price-Aware Gantt Chart](docs/images/gantt_120kw.png)
@@ -144,6 +166,7 @@ Allowed labels: `official`, `measured`, `datasheet`, `public dataset`, `third-pa
 | **Bangladesh 11 kV (MT-3)** | Peak `16.06`, off-peak `11.56` BDT/kWh, demand `90` BDT/kW/month on sanctioned load, peak 17:00–23:00 | `official` | BERC retail tariff notice, 3 June 2026, effective from the June 2026 bill month |
 | **Bangladesh 33 kV (HT-3)** | Peak `15.93`, off-peak `11.47` BDT/kWh | `official` | Same notice. Not applicable to a 120 kW plant; used only by earlier experiment scripts and as the `sweep` default |
 | **Sanctioned Load** | `120 kW` | `assumed` | Assumed plant contract |
+| **Hang-tag factory data** (real-factory check) | Machine power per 5 minutes, orders, prices, solar power | `public dataset` | Mota et al. 2020, Zenodo (`DOI: 10.5281/zenodo.4106746`, MIT). See `data/factory_hangtag/SOURCE.md` |
 | **External Machine Power References** *(for orientation, not used here)* | CNC & 10-machine plant smart-meter logs | `public dataset` | HIPE v1.0.1 (`DOI: 10.5281/zenodo.14054902`, CC BY 4.0); Wuwer & Brillinger 2021 (`DOI: 10.17632/7cghj7fffp.1`, CC BY 4.0) |
 
 ---
@@ -178,7 +201,8 @@ power-constrained-jobshop-scheduler/
 │   ├── operations.csv                    # 30 operations with routings and 15-min slot durations
 │   ├── tariff_de_lu_hourly_dec2026.csv   # Real DE-LU hourly spot prices (CC BY 4.0)
 │   ├── tariff_de_lu_15min_dec2026.csv    # Real DE-LU 15-min spot prices (CC BY 4.0)
-│   └── tariff_de_lu_15min_nov2026.csv    # Real DE-LU 15-min spot prices for the 30-day study (CC BY 4.0)
+│   ├── tariff_de_lu_15min_nov2026.csv    # Real DE-LU 15-min spot prices for the 30-day study (CC BY 4.0)
+│   └── factory_hangtag/                  # Public data for the real-factory check (MIT) + SOURCE.md
 ├── docs/results/                         # Per-run and summary CSVs behind every results table
 ├── docs/images/
 │   ├── gantt_120kw.png                   # Price-Blind vs. Price-Aware Gantt + load chart
@@ -190,7 +214,7 @@ power-constrained-jobshop-scheduler/
 │   ├── solver.py                         # EDD, price-aware, price-blind and start-early schedulers, lowest possible peak
 │   ├── export.py                         # Excel workbook, Gantt, cap-sweep & sensitivity plots
 │   └── cli.py                            # Unified CLI (run, sweep, fetch-tariff)
-├── scripts/                              # 30-day study (run_month.py) and earlier 3-day experiments
+├── scripts/                              # 30-day study (run_month.py), real-factory check (run_factory_case.py), 3-day experiments
 ├── tests/                                # Hand-solved and brute-force cases, determinism, CLI, sensitivity, data-source & regression tests
 ├── pyproject.toml
 ├── requirements.txt

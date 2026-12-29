@@ -1,0 +1,6 @@
+Schedule,Cost,Change_vs_Published_Pct,Proven_Lower_Limit
+Published (genetic algorithm),36.4156,0.0,
+"Simple rule, published runs per machine",31.0815,-14.65,16.815
+"CP-SAT, published runs per machine",22.3947,-38.5,16.815
+"Simple rule, free machine choice",19.0613,-47.66,5.459
+"CP-SAT, free machine choice",10.6946,-70.63,5.459

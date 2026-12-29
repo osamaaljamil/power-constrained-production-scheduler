@@ -53,6 +53,36 @@ Results were computed with OR-Tools 9.15.6755 and a deterministic limit of 5 per
 
 ---
 
+## What was improved, why and how (December 2026)
+
+The savings are almost the same as in the first version. What improved is how reliable the scheduler is, how well its results are proven, and how widely they are tested.
+
+| What | Why | How | Result |
+| :--- | :--- | :--- | :--- |
+| **Price-aware search** | On hard job sets it could end with a higher bill than the simple start-early schedule. | It starts from the cheapest schedule already known within the tardiness limit, and returns that one if it finds nothing better. | Worst 3-day case vs. start-early: −0.92% → 0.00% |
+| **Lower bound** | The old bound was too loose to show how good the schedules are, and it could change between runs. | It combines the energy model with a proof of which peak power levels are possible, and runs on one worker. | Germany, 60% load, largest possible remaining saving: 4.16% → 0.97% |
+| **Baseline** | Many price-blind schedules tie on tardiness, so a single run is arbitrary. | The 30-day study now averages five solver seeds, as the 3-day study does. | 30-day savings changed by at most 0.07 percentage points |
+| **Status labels** | A search that ran out of time was reported as `infeasible`, which means proven impossible. | New label `no-schedule`. | No false proof claims |
+| **Input checks** | Other machine names crashed the `run` command, and some power values were silently rounded. | Any machine names work; power data the model cannot represent is refused with a clear message. | Clear errors instead of crashes or silently changed numbers |
+| **Robustness studies** | The 120 kW cap is loose and the start-up spikes are assumed. | New 30-day studies with a 95 kW cap and without spikes. | Germany, 40% load: 5.70% → 2.64% (95 kW), 4.31% (no spikes) |
+| **Real data** | All job sets were synthetic. | [Real-factory check](#real-factory-check-public-data) on public production data, with small parts of the week rescheduled again and again by CP-SAT. | 38.5% below the published cost, 70.6% with free machine choice |
+| **Tests** | Few checks covered the solver's proofs. | Brute-force comparison on small cases, plus regression tests for the fixes. | 16 → 60 tests |
+
+**Old and new values**
+
+| Study | Mean saving vs. price-blind | Largest possible remaining saving: mean / max |
+| :--- | :---: | :---: |
+| 30-day, Germany, 40% load | 5.71% → 5.70% | 0.83% / 1.45% → **0.34% / 0.51%** |
+| 30-day, Germany, 60% load | 2.76% → 2.69% | 2.18% / 4.16% → **0.77% / 0.97%** |
+| 30-day, Bangladesh, 40% load | 3.89% → 3.88% | 0.00% / 0.00% → **0.00% / 0.00%** |
+| 30-day, Bangladesh, 60% load | 2.23% → 2.23% | 0.56% / 0.64% → **0.51% / 0.58%** |
+| 3-day, Germany, 40% load | 5.75% → 5.72% | 1.85% / 5.19% → **0.85% / 2.30%** |
+| 3-day, Germany, 60% load | 4.15% → 4.32% | 3.66% / 10.91% → **2.59% / 11.00%** |
+
+**What did not improve:** The largest 3-day gap is still about 11%; it comes from one very full job set. A second search method was also tested at the 95 kW cap, but it saved only about 0.2% more in Germany and nothing in Bangladesh, so it was left out.
+
+---
+
 ## Quick Start & Reproduction Commands
 
 ```bash

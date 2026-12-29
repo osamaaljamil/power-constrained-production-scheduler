@@ -115,6 +115,12 @@ def load_tariff(path: str | Path) -> TariffConfig:
     pf = float(raw.get("power_factor", 1.0))
     if not (0.0 < pf <= 1.0):
         raise ValueError(f"power_factor must be in (0, 1], got {pf}")
+    mode = str(raw.get("demand_charge_mode", "sanctioned_fixed"))
+    if mode not in ("sanctioned_fixed", "measured_peak"):
+        raise ValueError(f"demand_charge_mode must be sanctioned_fixed or measured_peak, got {mode!r}")
+    price_csv = raw.get("price_csv")
+    if price_csv and (p.parent / price_csv).exists():  # CSV next to its config
+        price_csv = str(p.parent / price_csv)
     return TariffConfig(
         currency=str(raw["currency"]),
         verified=bool(raw["verified"]),
@@ -125,11 +131,11 @@ def load_tariff(path: str | Path) -> TariffConfig:
         off_peak_rate_per_kwh=float(raw.get("off_peak_rate_per_kwh", 0.0)),
         demand_charge_per_kw_month=float(raw["demand_charge_per_kw_month"]),
         sanctioned_load_kw=float(raw["sanctioned_load_kw"]),
-        price_csv=raw.get("price_csv"),
+        price_csv=price_csv,
         price_column=str(raw.get("price_column", "price_eur_per_kwh")),
         price_unit=str(raw.get("price_unit", "per_kwh")),
         price_csv_granularity_minutes=int(raw.get("price_csv_granularity_minutes", 60)),
-        demand_charge_mode=str(raw.get("demand_charge_mode", "sanctioned_fixed")),
+        demand_charge_mode=mode,
         prorate_demand_charge=bool(raw.get("prorate_demand_charge", True)),
         data_source=str(raw.get("data_source", "unverified_placeholder")),
         config_base_dir=str(p.parents[1]) if len(p.parents) > 1 else str(p.parent),
@@ -316,7 +322,7 @@ def load_dataset_from_csv(data_dir: str | Path) -> Tuple[List[Machine], List[Job
             idle_kw=float(r.idle_kw),
             processing_kw=float(r.processing_kw),
             startup_spike_kw=float(r.startup_spike_kw),
-            data_status=str(r.data_status),
+            data_status=str(getattr(r, "data_status", "unverified")),
             source=str(getattr(r, "source", "Unverified placeholder")),
             source_label=str(getattr(r, "source_label", "assumed")),
         )

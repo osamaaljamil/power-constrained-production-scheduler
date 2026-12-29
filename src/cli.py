@@ -13,7 +13,7 @@ import pandas as pd
 
 from .data import with_sensitivity_overrides, generate_controlled_dataset, load_dataset_from_csv, load_tariff, save_dataset_to_csv
 from .bound import cost_lower_bound
-from .costing import monthly_demand_charge_at_pf, validate_schedule_independently
+from .costing import NO_SCHEDULE, monthly_demand_charge_at_pf, validate_schedule_independently
 from .solver import (
     DEFAULT_BLIND_SEEDS,
     solve_cpsat,
@@ -46,8 +46,8 @@ def cmd_run(args: argparse.Namespace) -> int:
     out_dir.mkdir(parents=True, exist_ok=True)
 
     edd = solve_edd(machines, jobs, ops, tariff, kw_cap=args.cap)
-    horizon = edd.horizon_slots if edd.status != "infeasible" else 576
-    warm = edd.scheduled_ops if edd.status != "infeasible" else None
+    horizon = edd.horizon_slots if edd.solved else 576
+    warm = edd.scheduled_ops if edd.solved else None
 
     blind = solve_cpsat_price_blind_multiseed(
         machines, jobs, ops, tariff, kw_cap=args.cap, horizon_slots=horizon,
@@ -60,7 +60,7 @@ def cmd_run(args: argparse.Namespace) -> int:
         use_price=True,
         optimize_peak_demand=(tariff.demand_charge_mode == "measured_peak"),
         random_seed=args.seed, num_workers=1, max_deterministic_time=args.det_time,
-        warm_start_ops=warm,
+        stage_a_result=blind.best_run, known_schedules=[edd] + blind.runs,
     )
 
     if args.verify_determinism:
@@ -69,9 +69,10 @@ def cmd_run(args: argparse.Namespace) -> int:
             use_price=True,
             optimize_peak_demand=(tariff.demand_charge_mode == "measured_peak"),
             random_seed=args.seed, num_workers=1, max_deterministic_time=args.det_time,
-            warm_start_ops=warm,
+            stage_a_result=blind.best_run, known_schedules=[edd] + blind.runs,
         )
-        assert pa.status == pa2.status and pa.scheduled_ops == pa2.scheduled_ops and pa.energy_cost_bdt == pa2.energy_cost_bdt, (
+        same_cost = not pa.solved or pa.energy_cost_bdt == pa2.energy_cost_bdt  # no schedule means NaN cost
+        assert pa.status == pa2.status and pa.scheduled_ops == pa2.scheduled_ops and same_cost, (
             "Determinism verification failed!"
         )
         print(f"[OK] Determinism verified bit-for-bit at {args.cap} kW (num_workers=1, det_time={args.det_time})")
@@ -80,7 +81,7 @@ def cmd_run(args: argparse.Namespace) -> int:
     for label, res in [("EDD", edd), ("Price-Aware", pa)] + [
         (f"Blind-{s}", r) for s, r in zip(blind.seeds, blind.runs)
     ]:
-        if res.status != "infeasible":
+        if res.solved:
             errs = validate_schedule_independently(machines, jobs, ops, res.scheduled_ops, args.cap, horizon)
             assert not errs, f"Independent validation failed for {label}: {errs}"
 
@@ -88,14 +89,14 @@ def cmd_run(args: argparse.Namespace) -> int:
     comp_csv = out_dir / f"comparison_{int(args.cap)}kw.csv"
     comp_df.to_csv(comp_csv, index=False)
 
-    if edd.status != "infeasible" and pa.status != "infeasible" and blind.status != "infeasible":
+    if edd.solved and pa.solved and blind.solved:
         xlsx_path = out_dir / f"schedule_{int(args.cap)}kw.xlsx"
         gantt_path = out_dir / f"gantt_{int(args.cap)}kw.png"
         export_excel_workbook(xlsx_path, machines, jobs, tariff, edd, blind, pa, comp_df)
         plot_gantt_comparison(machines, jobs, tariff, blind, pa, gantt_path)
         print(f"[OK] Saved {comp_csv}, {xlsx_path}, and {gantt_path}")
     else:
-        print(f"[OK] Saved {comp_csv} (at least one method infeasible at {args.cap} kW)")
+        print(f"[OK] Saved {comp_csv} (at least one method has no schedule at {args.cap} kW)")
 
     print(f"\nDataset: {util_label} | Tariff: {tariff.currency} ({tariff.demand_charge_mode}, PF={tariff.power_factor:.2f}) | Cap: {args.cap} kW")
     if tariff.demand_charge_mode == "sanctioned_fixed":
@@ -104,26 +105,29 @@ def cmd_run(args: argparse.Namespace) -> int:
     print(comp_df.to_string(index=False))
     print("\nPrice-Blind CP-SAT Per-Seed Breakdown:")
     for s, r in zip(blind.seeds, blind.runs):
-        if r.status == "infeasible":
-            print(f"  seed={s}: status=infeasible")
+        if not r.solved:
+            print(f"  seed={s}: status={r.status}")
         else:
             print(
                 f"  seed={s}: status={r.status}, energy_cost={r.energy_cost_bdt:.2f} {tariff.currency}, "
                 f"peak_kw={r.peak_kw:.2f} kW, wt_tard={r.total_weighted_tardiness}"
             )
-    if args.bound and pa.status != "infeasible":
+    if args.bound and pa.solved:
         bound = cost_lower_bound(
             machines, jobs, ops, tariff, args.cap, horizon, pa.total_weighted_tardiness, hint=pa.scheduled_ops
         )
         print(
             f"\nPrice-Aware cost {pa.total_bill_objective:,.2f} {tariff.currency} | proven lower bound "
-            f"{bound.lower_bound:,.2f} | at most {bound.gap_pct(pa.total_bill_objective):.2f}% above optimal "
+            f"{bound.lower_bound:,.2f} | optimality gap at most {bound.gap_pct(pa.total_bill_objective):.2f}% of the cost "
             f"(for weighted tardiness <= {pa.total_weighted_tardiness})"
         )
     return 0
 
 
 def _run_sensitivity_sweeps(args: argparse.Namespace, base_tariff, machines, jobs, ops, out_dir: Path) -> int:
+    if args.demand_charges and base_tariff.demand_charge_mode != "measured_peak":
+        raise SystemExit("--demand-charges needs a measured_peak tariff: with a fixed sanctioned load the rate "
+                         "changes neither the schedule nor the reported bill.")
     cap = float(args.cap)
     curr = base_tariff.currency
     dc_suffix = "Measured" if base_tariff.demand_charge_mode == "measured_peak" else "Fixed"
@@ -145,8 +149,8 @@ def _run_sensitivity_sweeps(args: argparse.Namespace, base_tariff, machines, job
     rows = []
     for stype, pval, t_cfg in sweep_plan:
         edd = solve_edd(machines, jobs, ops, t_cfg, kw_cap=cap)
-        h = edd.horizon_slots if edd.status != "infeasible" else 576
-        warm = edd.scheduled_ops if edd.status != "infeasible" else None
+        h = edd.horizon_slots if edd.solved else 576
+        warm = edd.scheduled_ops if edd.solved else None
 
         blind = solve_cpsat_price_blind_multiseed(
             machines, jobs, ops, t_cfg, kw_cap=cap, horizon_slots=h,
@@ -156,20 +160,24 @@ def _run_sensitivity_sweeps(args: argparse.Namespace, base_tariff, machines, job
         pa = solve_cpsat(
             machines, jobs, ops, t_cfg, kw_cap=cap, horizon_slots=h,
             use_price=True, random_seed=args.seed, num_workers=1, max_deterministic_time=args.det_time,
-            warm_start_ops=warm,
+            stage_a_result=blind.best_run, known_schedules=[edd] + blind.runs,
         )
 
         for r in [edd, pa] + blind.runs:
-            if r.status != "infeasible":
+            if r.solved:
                 errs = validate_schedule_independently(machines, jobs, ops, r.scheduled_ops, cap, h)
                 assert not errs, f"Independent validation failed during {stype}={pval}: {errs}"
 
-        blind_ok = blind.status != "infeasible"
+        blind_ok = blind.solved
         blind_e = blind.mean_energy_cost_bdt if blind_ok else None
         blind_b = blind.mean_total_bill_objective if blind_ok else None
 
-        def _make_row(method_name, status, infeas_cnt, e_cost, eff_dc, mon_dc, tot_bill, peak_kw, late_jobs, wt):
-            if status == "infeasible" or not blind_ok or method_name == "CP-SAT Price-Blind (5-seed avg)":
+        def _billed_demand(r_or_mean_bill, energy, prorated):
+            """Demand charge contained in the bill. A fixed charge is not in it, so show its 3-day share."""
+            return r_or_mean_bill - energy if t_cfg.demand_charge_mode == "measured_peak" else prorated
+
+        def _make_row(method_name, status, infeas_cnt, no_sched_cnt, e_cost, eff_dc, mon_dc, tot_bill, peak_kw, late_jobs, wt):
+            if status in NO_SCHEDULE or not blind_ok or method_name == "CP-SAT Price-Blind (5-seed avg)":
                 e_sav = None
                 e_sav_pct = None
                 b_sav = None
@@ -188,7 +196,8 @@ def _run_sensitivity_sweeps(args: argparse.Namespace, base_tariff, machines, job
                 "Demand_Charge_Mode": t_cfg.demand_charge_mode,
                 "Method": method_name,
                 "Status": status,
-                "Infeasible_Count": infeas_cnt,
+                "Infeasible_Count": infeas_cnt,  # proven infeasible
+                "No_Schedule_Count": no_sched_cnt,  # search ended without a schedule, nothing proven
                 energy_col: round(e_cost, 2) if e_cost is not None else None,
                 eff_dc_col: round(eff_dc, 2) if eff_dc is not None else None,
                 monthly_dc_col: round(mon_dc, 2) if mon_dc is not None else None,
@@ -205,21 +214,23 @@ def _run_sensitivity_sweeps(args: argparse.Namespace, base_tariff, machines, job
         rows.append(_make_row(
             "EDD",
             edd.status,
-            1 if edd.status == "infeasible" else 0,
-            edd.energy_cost_bdt if edd.status != "infeasible" else None,
-            edd.prorated_demand_charge if edd.status != "infeasible" else None,
-            edd.monthly_demand_charge_bdt if edd.status != "infeasible" else None,
-            edd.total_bill_objective if edd.status != "infeasible" else None,
-            edd.peak_kw if edd.status != "infeasible" else None,
-            edd.late_jobs if edd.status != "infeasible" else None,
-            edd.total_weighted_tardiness if edd.status != "infeasible" else None,
+            int(edd.status == "infeasible"),
+            int(edd.status == "no-schedule"),
+            edd.energy_cost_bdt if edd.solved else None,
+            _billed_demand(edd.total_bill_objective, edd.energy_cost_bdt, edd.prorated_demand_charge) if edd.solved else None,
+            edd.monthly_demand_charge_bdt if edd.solved else None,
+            edd.total_bill_objective if edd.solved else None,
+            edd.peak_kw if edd.solved else None,
+            edd.late_jobs if edd.solved else None,
+            edd.total_weighted_tardiness if edd.solved else None,
         ))
         rows.append(_make_row(
             "CP-SAT Price-Blind (5-seed avg)",
             blind.status,
             blind.n_infeasible,
+            blind.n_no_schedule,
             blind.mean_energy_cost_bdt if blind_ok else None,
-            blind.mean_prorated_demand_charge if blind_ok else None,
+            _billed_demand(blind_b, blind_e, blind.mean_prorated_demand_charge) if blind_ok else None,
             blind.mean_monthly_demand_charge if blind_ok else None,
             blind.mean_total_bill_objective if blind_ok else None,
             blind.mean_peak_kw if blind_ok else None,
@@ -229,14 +240,15 @@ def _run_sensitivity_sweeps(args: argparse.Namespace, base_tariff, machines, job
         rows.append(_make_row(
             "CP-SAT Price-Aware",
             pa.status,
-            1 if pa.status == "infeasible" else 0,
-            pa.energy_cost_bdt if pa.status != "infeasible" else None,
-            pa.prorated_demand_charge if pa.status != "infeasible" else None,
-            pa.monthly_demand_charge_bdt if pa.status != "infeasible" else None,
-            pa.total_bill_objective if pa.status != "infeasible" else None,
-            pa.peak_kw if pa.status != "infeasible" else None,
-            pa.late_jobs if pa.status != "infeasible" else None,
-            pa.total_weighted_tardiness if pa.status != "infeasible" else None,
+            int(pa.status == "infeasible"),
+            int(pa.status == "no-schedule"),
+            pa.energy_cost_bdt if pa.solved else None,
+            _billed_demand(pa.total_bill_objective, pa.energy_cost_bdt, pa.prorated_demand_charge) if pa.solved else None,
+            pa.monthly_demand_charge_bdt if pa.solved else None,
+            pa.total_bill_objective if pa.solved else None,
+            pa.peak_kw if pa.solved else None,
+            pa.late_jobs if pa.solved else None,
+            pa.total_weighted_tardiness if pa.solved else None,
         ))
 
     df = pd.DataFrame(rows)
@@ -245,7 +257,7 @@ def _run_sensitivity_sweeps(args: argparse.Namespace, base_tariff, machines, job
     df.to_csv(csv_path, index=False)
     plot_sensitivity_sweep(df, plot_path, currency=curr)
     print(f"[OK] Saved {csv_path} and {plot_path}")
-    print(f"Total infeasible runs recorded: {int(df['Infeasible_Count'].sum())}")
+    print(f"Runs proven infeasible: {int(df['Infeasible_Count'].sum())} | ended without a schedule: {int(df['No_Schedule_Count'].sum())}")
     print(df.to_string(index=False))
     return 0
 
@@ -263,8 +275,8 @@ def cmd_sweep(args: argparse.Namespace) -> int:
     rows = []
     for cap in args.caps:
         edd = solve_edd(machines, jobs, ops, tariff, kw_cap=cap)
-        h = edd.horizon_slots if edd.status != "infeasible" else 576
-        warm = edd.scheduled_ops if edd.status != "infeasible" else None
+        h = edd.horizon_slots if edd.solved else 576
+        warm = edd.scheduled_ops if edd.solved else None
         blind = solve_cpsat_price_blind_multiseed(
             machines, jobs, ops, tariff, kw_cap=cap, horizon_slots=h,
             seeds=DEFAULT_BLIND_SEEDS, num_workers=1, max_deterministic_time=args.det_time,
@@ -273,10 +285,10 @@ def cmd_sweep(args: argparse.Namespace) -> int:
         pa = solve_cpsat(
             machines, jobs, ops, tariff, kw_cap=cap, horizon_slots=h,
             use_price=True, random_seed=args.seed, num_workers=1, max_deterministic_time=args.det_time,
-            warm_start_ops=warm,
+            stage_a_result=blind.best_run, known_schedules=[edd] + blind.runs,
         )
         for r in [edd, pa] + blind.runs:
-            if r.status != "infeasible":
+            if r.solved:
                 assert validate_schedule_independently(machines, jobs, ops, r.scheduled_ops, cap, h) == []
 
         rows.extend([
@@ -284,28 +296,28 @@ def cmd_sweep(args: argparse.Namespace) -> int:
                 "kW_Cap": cap,
                 "Method": "EDD",
                 "Status": edd.status,
-                energy_col: round(edd.energy_cost_bdt, 2) if edd.status != "infeasible" else None,
-                "Peak_kW": round(edd.peak_kw, 2) if edd.status != "infeasible" else None,
-                "Late_Jobs": edd.late_jobs if edd.status != "infeasible" else None,
-                "Weighted_Tardiness": edd.total_weighted_tardiness if edd.status != "infeasible" else None,
+                energy_col: round(edd.energy_cost_bdt, 2) if edd.solved else None,
+                "Peak_kW": round(edd.peak_kw, 2) if edd.solved else None,
+                "Late_Jobs": edd.late_jobs if edd.solved else None,
+                "Weighted_Tardiness": edd.total_weighted_tardiness if edd.solved else None,
             },
             {
                 "kW_Cap": cap,
                 "Method": "CP-SAT Price-Blind (5-seed avg)",
                 "Status": blind.status,
-                energy_col: round(blind.mean_energy_cost_bdt, 2) if blind.status != "infeasible" else None,
-                "Peak_kW": round(blind.mean_peak_kw, 2) if blind.status != "infeasible" else None,
-                "Late_Jobs": round(blind.mean_late_jobs, 2) if blind.status != "infeasible" else None,
-                "Weighted_Tardiness": round(blind.mean_weighted_tardiness, 2) if blind.status != "infeasible" else None,
+                energy_col: round(blind.mean_energy_cost_bdt, 2) if blind.solved else None,
+                "Peak_kW": round(blind.mean_peak_kw, 2) if blind.solved else None,
+                "Late_Jobs": round(blind.mean_late_jobs, 2) if blind.solved else None,
+                "Weighted_Tardiness": round(blind.mean_weighted_tardiness, 2) if blind.solved else None,
             },
             {
                 "kW_Cap": cap,
                 "Method": "CP-SAT Price-Aware",
                 "Status": pa.status,
-                energy_col: round(pa.energy_cost_bdt, 2) if pa.status != "infeasible" else None,
-                "Peak_kW": round(pa.peak_kw, 2) if pa.status != "infeasible" else None,
-                "Late_Jobs": pa.late_jobs if pa.status != "infeasible" else None,
-                "Weighted_Tardiness": pa.total_weighted_tardiness if pa.status != "infeasible" else None,
+                energy_col: round(pa.energy_cost_bdt, 2) if pa.solved else None,
+                "Peak_kW": round(pa.peak_kw, 2) if pa.solved else None,
+                "Late_Jobs": pa.late_jobs if pa.solved else None,
+                "Weighted_Tardiness": pa.total_weighted_tardiness if pa.solved else None,
             },
         ])
 
@@ -332,6 +344,9 @@ def cmd_fetch_tariff(args: argparse.Namespace) -> int:
 
     ts = data["unix_seconds"]
     pr = data["price"]
+    missing = sum(p is None for p in pr)
+    if missing:  # dropping them would shift every later price to the wrong slot
+        raise SystemExit(f"{missing} of {len(pr)} prices are missing for {args.bzn}. Choose other dates.")
     df = pd.DataFrame({
         "timestamp_utc": [datetime.fromtimestamp(t, tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ") for t in ts],
         "price_eur_per_mwh": pr,

@@ -79,7 +79,7 @@ def main() -> None:
             e_res, b_res, p_res = edd_95, blind_95, pa_run1
         else:
             e_res = solve_edd(machines, jobs, ops, tariff, kw_cap=cap)
-            h_cap = e_res.horizon_slots if e_res.status != "infeasible" else 576
+            h_cap = e_res.horizon_slots if e_res.solved else 576
             b_res = solve_cpsat_price_blind_multiseed(
                 machines, jobs, ops, tariff, kw_cap=cap, horizon_slots=h_cap,
                 seeds=DEFAULT_BLIND_SEEDS, num_workers=1, max_deterministic_time=5.0,
@@ -89,12 +89,12 @@ def main() -> None:
                 use_price=True, random_seed=42, num_workers=1, max_deterministic_time=5.0,
             )
             # Validate all feasible schedules
-            if e_res.status != "infeasible":
+            if e_res.solved:
                 assert validate_schedule_independently(machines, jobs, ops, e_res.scheduled_ops, cap, h_cap) == []
             for r in b_res.runs:
-                if r.status != "infeasible":
+                if r.solved:
                     assert validate_schedule_independently(machines, jobs, ops, r.scheduled_ops, cap, h_cap) == []
-            if p_res.status != "infeasible":
+            if p_res.solved:
                 assert validate_schedule_independently(machines, jobs, ops, p_res.scheduled_ops, cap, h_cap) == []
 
         sweep_rows.extend([
@@ -102,31 +102,31 @@ def main() -> None:
                 "kW_Cap": cap,
                 "Method": "EDD",
                 "Status": e_res.status,
-                "Energy_Cost_BDT": round(e_res.energy_cost_bdt, 2) if e_res.status != "infeasible" else None,
-                "Peak_Window_kWh": round(e_res.peak_window_kwh, 2) if e_res.status != "infeasible" else None,
-                "Peak_kW": round(e_res.peak_kw, 2) if e_res.status != "infeasible" else None,
-                "Late_Jobs": e_res.late_jobs if e_res.status != "infeasible" else None,
-                "Weighted_Tardiness": e_res.total_weighted_tardiness if e_res.status != "infeasible" else None,
+                "Energy_Cost_BDT": round(e_res.energy_cost_bdt, 2) if e_res.solved else None,
+                "Peak_Window_kWh": round(e_res.peak_window_kwh, 2) if e_res.solved else None,
+                "Peak_kW": round(e_res.peak_kw, 2) if e_res.solved else None,
+                "Late_Jobs": e_res.late_jobs if e_res.solved else None,
+                "Weighted_Tardiness": e_res.total_weighted_tardiness if e_res.solved else None,
             },
             {
                 "kW_Cap": cap,
                 "Method": "CP-SAT Price-Blind (5-seed avg)",
                 "Status": b_res.status,
-                "Energy_Cost_BDT": round(b_res.mean_energy_cost_bdt, 2) if b_res.status != "infeasible" else None,
-                "Peak_Window_kWh": round(b_res.mean_peak_window_kwh, 2) if b_res.status != "infeasible" else None,
-                "Peak_kW": round(b_res.mean_peak_kw, 2) if b_res.status != "infeasible" else None,
-                "Late_Jobs": round(b_res.mean_late_jobs, 2) if b_res.status != "infeasible" else None,
-                "Weighted_Tardiness": round(b_res.mean_weighted_tardiness, 2) if b_res.status != "infeasible" else None,
+                "Energy_Cost_BDT": round(b_res.mean_energy_cost_bdt, 2) if b_res.solved else None,
+                "Peak_Window_kWh": round(b_res.mean_peak_window_kwh, 2) if b_res.solved else None,
+                "Peak_kW": round(b_res.mean_peak_kw, 2) if b_res.solved else None,
+                "Late_Jobs": round(b_res.mean_late_jobs, 2) if b_res.solved else None,
+                "Weighted_Tardiness": round(b_res.mean_weighted_tardiness, 2) if b_res.solved else None,
             },
             {
                 "kW_Cap": cap,
                 "Method": "CP-SAT Price-Aware",
                 "Status": p_res.status,
-                "Energy_Cost_BDT": round(p_res.energy_cost_bdt, 2) if p_res.status != "infeasible" else None,
-                "Peak_Window_kWh": round(p_res.peak_window_kwh, 2) if p_res.status != "infeasible" else None,
-                "Peak_kW": round(p_res.peak_kw, 2) if p_res.status != "infeasible" else None,
-                "Late_Jobs": p_res.late_jobs if p_res.status != "infeasible" else None,
-                "Weighted_Tardiness": p_res.total_weighted_tardiness if p_res.status != "infeasible" else None,
+                "Energy_Cost_BDT": round(p_res.energy_cost_bdt, 2) if p_res.solved else None,
+                "Peak_Window_kWh": round(p_res.peak_window_kwh, 2) if p_res.solved else None,
+                "Peak_kW": round(p_res.peak_kw, 2) if p_res.solved else None,
+                "Late_Jobs": p_res.late_jobs if p_res.solved else None,
+                "Weighted_Tardiness": p_res.total_weighted_tardiness if p_res.solved else None,
             },
         ])
 

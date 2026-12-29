@@ -30,6 +30,9 @@ def test_bound_and_start_early_baseline_on_generated_instance():
     bound = cost_lower_bound(machines, jobs, ops, tariff, 120.0, h, aware.total_weighted_tardiness,
                              hint=aware.scheduled_ops, max_deterministic_time=5.0)
     assert 0 < bound.lower_bound <= aware.total_bill_objective
+    again = cost_lower_bound(machines, jobs, ops, tariff, 120.0, h, aware.total_weighted_tardiness,
+                             hint=aware.scheduled_ops, max_deterministic_time=5.0)
+    assert again == bound, "the published bounds must be reproducible"
     asap = solve_asap(machines, jobs, ops, tariff, 120.0, h, aware.total_weighted_tardiness,
                       warm_start_ops=aware.scheduled_ops, max_deterministic_time=2.0)
     assert asap.total_weighted_tardiness <= aware.total_weighted_tardiness
@@ -45,5 +48,5 @@ def test_peak_floor_and_price_offset():
     assert (two_days[96:] == second_day).all()
     machines, jobs, ops, _ = generate_controlled_dataset(seed=1001, target_bottleneck_util=0.4)
     aware = solve_cpsat(machines, jobs, ops, tariff, 120.0, 288, max_deterministic_time=2.0, peak_floor_kw=119.0)
-    assert aware.status != "infeasible"
+    assert aware.solved
     assert validate_schedule_independently(machines, jobs, ops, aware.scheduled_ops, 120.0, 288) == []

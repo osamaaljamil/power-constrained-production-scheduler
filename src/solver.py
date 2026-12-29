@@ -8,10 +8,10 @@ from ortools.sat.python import cp_model
 
 from .data import Machine, Job, Operation, TariffConfig
 from .costing import (
+    NO_SCHEDULE,
     ScheduledOp,
     ScheduleResult,
     build_slot_tariff_arrays,
-    compute_load_profile,
     effective_demand_rate_per_kw,
     evaluate_schedule,
 )
@@ -24,7 +24,7 @@ class MultiSeedBlindResult:
     seeds: Tuple[int, ...]
     runs: List[ScheduleResult]
     representative: ScheduleResult
-    status: str  # "tardiness-optimal", "tardiness-feasible", "infeasible"
+    status: str  # "tardiness-optimal", "tardiness-feasible", or one of NO_SCHEDULE
     all_tardiness_optimal: bool
     n_not_proven_optimal: int
     n_infeasible: int
@@ -39,13 +39,70 @@ class MultiSeedBlindResult:
     mean_prorated_demand_charge: float = 0.0
     mean_monthly_demand_charge: float = 0.0
     mean_total_bill_objective: float = 0.0
+    n_no_schedule: int = 0
+
+    @property
+    def solved(self) -> bool:
+        return self.status not in NO_SCHEDULE
+
+    @property
+    def best_run(self) -> ScheduleResult:
+        """Run with the lowest weighted tardiness (first seed wins ties)."""
+        solved = [r for r in self.runs if r.solved]
+        return min(solved, key=lambda r: r.total_weighted_tardiness) if solved else self.representative
+
+    @property
+    def representative_seed(self) -> int:
+        return next(s for s, r in zip(self.seeds, self.runs) if r is self.representative)
 
 
-def min_feasible_kw_cap(machines: List[Machine]) -> float:
-    """Minimum kW cap required to run the single highest-power machine with others idle."""
+def min_feasible_kw_cap(machines: List[Machine], operations: List[Operation]) -> float:
+    """
+    Minimum kW cap required to run the highest-power machine that has work, with the others idle.
+    Every schedule reaches this peak, so it is also a valid lower bound on the measured peak.
+    """
+    used = {o.machine_id for o in operations}
     total_idle = sum(m.idle_kw for m in machines)
-    max_inc = max((m.processing_kw - m.idle_kw) + m.startup_spike_kw for m in machines)
+    max_inc = max((m.processing_kw - m.idle_kw) + m.startup_spike_kw for m in machines if m.machine_id in used)
     return total_idle + max_inc
+
+
+def check_power_resolution(machines: List[Machine]) -> None:
+    """
+    The models count power in 0.1 kW steps and assume that running a machine never draws less than idling.
+    Other values would be rounded or could break a proof, so refuse them.
+    """
+    for m in machines:
+        if m.processing_kw < m.idle_kw:
+            raise ValueError(f"{m.machine_id}: processing_kw must not be below idle_kw")
+        for name in ("idle_kw", "processing_kw", "startup_spike_kw"):
+            value = getattr(m, name)
+            if abs(value * 10 - round(value * 10)) > 1e-6:
+                raise ValueError(f"{m.machine_id}: {name}={value:g} must be a multiple of 0.1 kW")
+
+
+def attainable_peaks_kw(machines: List[Machine], operations: List[Operation], kw_cap: float) -> List[float]:
+    """
+    Every value the measured peak of a schedule can take, in rising order (0.1 kW resolution).
+    Each machine is idle, running or starting in the peak slot, so only a few sums are possible.
+    """
+    check_power_resolution(machines)
+    used = {o.machine_id for o in operations}
+    idle = sum(m.idle_kw for m in machines)
+    room = int(np.floor((kw_cap - idle) * 10 + 1e-6))
+    sums = {0}
+    for m in machines:
+        if m.machine_id in used:
+            run = int(round((m.processing_kw - m.idle_kw) * 10))
+            start = run + int(round(m.startup_spike_kw * 10))
+            sums = {a + b for a in sums for b in (0, run, start) if a + b <= room}
+    lowest = min_feasible_kw_cap(machines, operations)
+    return [idle + s / 10 for s in sorted(sums) if idle + s / 10 >= lowest - 1e-6]
+
+
+def _no_schedule_label(status: int) -> str:
+    """Tell a proven-infeasible model apart from a search that ran out of time without a schedule."""
+    return "infeasible" if status == cp_model.INFEASIBLE else "no-schedule"
 
 
 def solve_edd(
@@ -59,9 +116,14 @@ def solve_edd(
     fixed_horizon_slots: Optional[int] = None,
 ) -> ScheduleResult:
     t0 = time.perf_counter()
-    horizon_cap = fixed_horizon_slots if fixed_horizon_slots is not None else max_horizon_slots
+    if fixed_horizon_slots is not None:
+        horizon_cap = fixed_horizon_slots
+    else:
+        # Running every operation one after another always fits here, so a long job list is never cut off
+        one_by_one = max(j.release_slot for j in jobs) + sum(o.duration_slots for o in operations)
+        horizon_cap = max(max_horizon_slots, one_by_one)
 
-    if kw_cap + 1e-6 < min_feasible_kw_cap(machines):
+    if kw_cap + 1e-6 < min_feasible_kw_cap(machines, operations):
         return evaluate_schedule(
             method="EDD",
             status="infeasible",
@@ -123,9 +185,10 @@ def solve_edd(
                 break
 
             if not placed:
+                # A greedy rule running out of room does not prove the instance infeasible
                 return evaluate_schedule(
                     method="EDD",
-                    status="infeasible",
+                    status="no-schedule",
                     is_proven_optimal=False,
                     solve_time_s=time.perf_counter() - t0,
                     kw_cap=kw_cap,
@@ -166,11 +229,12 @@ def _build_base_cpsat_model(
     When variable_peak_cap=True, uses an IntVar avail_peak_var <= avail_cap_scaled
     as the AddCumulative capacity so Stage B can directly price measured peak kW.
     """
+    check_power_resolution(machines)
     model = cp_model.CpModel()
     m_map = {m.machine_id: m for m in machines}
 
     total_idle_scaled = int(round(sum(m.idle_kw for m in machines) * power_scale))
-    cap_scaled = int(round(kw_cap * power_scale))
+    cap_scaled = int(np.floor(kw_cap * power_scale + 1e-6))  # loads are whole steps, so round the cap down
     avail_cap_scaled = cap_scaled - total_idle_scaled
     if avail_cap_scaled < 0:
         return None
@@ -233,7 +297,7 @@ def _build_base_cpsat_model(
 
     avail_peak_var = None
     if variable_peak_cap:
-        min_req_scaled = int(round((min_feasible_kw_cap(machines) - sum(m.idle_kw for m in machines)) * power_scale))
+        min_req_scaled = int(round((min_feasible_kw_cap(machines, operations) - sum(m.idle_kw for m in machines)) * power_scale))
         avail_peak_var = model.NewIntVar(min(min_req_scaled, avail_cap_scaled), avail_cap_scaled, "avail_peak_scaled")
         model.AddCumulative(cum_intervals, cum_demands, avail_peak_var)
     else:
@@ -278,6 +342,7 @@ def solve_cpsat(
     warm_start_ops: Optional[List[ScheduledOp]] = None,
     stage_a_result: Optional[ScheduleResult] = None,
     peak_floor_kw: float = 0.0,
+    known_schedules: Optional[Sequence[ScheduleResult]] = None,
 ) -> ScheduleResult:
     """
     Solve with OR-Tools CP-SAT.
@@ -286,6 +351,9 @@ def solve_cpsat(
       weighted tardiness <= best_tardiness and minimizes exact TOU/spot energy cost plus
       (when optimize_peak_demand is enabled and demand_charge_mode == "measured_peak")
       the measured 15-minute peak-kW demand charge via variable AddCumulative capacity.
+    - known_schedules (Stage B only): schedules already computed for the same instance. If one is
+      less tardy than Stage A, it sets the tardiness limit. The search starts from the cheapest one
+      within the limit, and returns that one if the time limit ends before anything cheaper is found.
     """
     t0 = time.perf_counter()
     use_peak_obj = (
@@ -300,7 +368,7 @@ def solve_cpsat(
     else:
         method_name = "CP-SAT (TOU-Only)"
 
-    if kw_cap + 1e-6 < min_feasible_kw_cap(machines):
+    if kw_cap + 1e-6 < min_feasible_kw_cap(machines, operations):
         return evaluate_schedule(
             method=method_name,
             status="infeasible",
@@ -315,10 +383,10 @@ def solve_cpsat(
         )
 
     if use_price and stage_a_result is not None:
-        if stage_a_result.status == "infeasible":
+        if not stage_a_result.solved:
             return evaluate_schedule(
                 method=method_name,
-                status="infeasible",
+                status=stage_a_result.status,
                 is_proven_optimal=False,
                 solve_time_s=time.perf_counter() - t0,
                 kw_cap=kw_cap,
@@ -328,6 +396,8 @@ def solve_cpsat(
                 scheduled_ops=[],
                 tariff=tariff,
             )
+        if stage_a_result.kw_cap > kw_cap + 1e-6 or stage_a_result.horizon_slots > horizon_slots:
+            raise ValueError("stage_a_result was solved for a higher cap or a longer horizon")
         best_wt = stage_a_result.total_weighted_tardiness
         stage_a_optimal = stage_a_result.status == "tardiness-optimal"
         stage_a_starts = {(op.job_id, op.op_index): op.start_slot for op in stage_a_result.scheduled_ops}
@@ -361,7 +431,7 @@ def solve_cpsat(
         if status_a not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
             return evaluate_schedule(
                 method=method_name,
-                status="infeasible",
+                status=_no_schedule_label(status_a),
                 is_proven_optimal=False,
                 solve_time_s=time.perf_counter() - t0,
                 kw_cap=kw_cap,
@@ -406,6 +476,37 @@ def solve_cpsat(
     demand_rate = effective_demand_rate_per_kw(tariff, horizon_slots) if use_peak_obj else 0.0
     need_var_peak = use_peak_obj and demand_rate > 0.0
 
+    def stage_b_result(ops: List[ScheduledOp], status: str) -> ScheduleResult:
+        return evaluate_schedule(
+            method=method_name,
+            status=status,
+            is_proven_optimal=status == "optimal",
+            solve_time_s=time.perf_counter() - t0,
+            kw_cap=kw_cap,
+            horizon_slots=horizon_slots,
+            machines=machines,
+            jobs=jobs,
+            scheduled_ops=ops,
+            tariff=tariff,
+        )
+
+    def stage_b_cost(r: ScheduleResult) -> float:
+        return r.energy_cost_bdt + demand_rate * max(r.peak_kw, peak_floor_kw)
+
+    stage_a_ops = [
+        ScheduledOp(o.job_id, o.op_index, o.machine_id, stage_a_starts[(o.job_id, o.op_index)],
+                    stage_a_starts[(o.job_id, o.op_index)] + o.duration_slots)
+        for o in operations
+    ]
+    candidates = [stage_b_result(stage_a_ops, "feasible")] + [
+        stage_b_result(r.scheduled_ops, "feasible")
+        for r in known_schedules or []
+        if r.solved and r.kw_cap <= kw_cap and r.horizon_slots <= horizon_slots
+    ]
+    best_wt = min(c.total_weighted_tardiness for c in candidates)
+    incumbent = min((c for c in candidates if c.total_weighted_tardiness == best_wt), key=stage_b_cost)
+    hint_starts = {(op.job_id, op.op_index): op.start_slot for op in incumbent.scheduled_ops}
+
     built_b = _build_base_cpsat_model(
         machines, jobs, operations, kw_cap, horizon_slots,
         power_scale=power_scale, variable_peak_cap=need_var_peak,
@@ -443,7 +544,7 @@ def solve_cpsat(
         c_var = model_b.NewIntVar(min(table), max(table), f"cost_{o.job_id}_{o.op_index}")
         model_b.AddElement(s_var, table, c_var)
         op_cost_vars.append(c_var)
-        model_b.AddHint(s_var, stage_a_starts[(o.job_id, o.op_index)])
+        model_b.AddHint(s_var, hint_starts[(o.job_id, o.op_index)])
 
     objective_terms = list(op_cost_vars)
     if need_var_peak and avail_peak_var is not None:
@@ -459,45 +560,16 @@ def solve_cpsat(
             model_b.AddMaxEquality(billed, [avail_peak_var, model_b.NewConstant(floor)])
         objective_terms.append(peak_coeff * billed)
 
-        # Warm-start avail_peak_var from Stage A's schedule
-        stage_a_ops = [
-            ScheduledOp(o.job_id, o.op_index, o.machine_id, stage_a_starts[(o.job_id, o.op_index)], stage_a_starts[(o.job_id, o.op_index)] + o.duration_slots)
-            for o in operations
-        ]
-        stage_a_peak_kw = float(np.max(compute_load_profile(machines, stage_a_ops, horizon_slots)["total_kw"]))
         total_idle_kw = sum(m.idle_kw for m in machines)
-        model_b.AddHint(avail_peak_var, int(round((stage_a_peak_kw - total_idle_kw) * power_scale)))
+        model_b.AddHint(avail_peak_var, int(round((incumbent.peak_kw - total_idle_kw) * power_scale)))
 
     model_b.Minimize(sum(objective_terms))
     solver_b = _configure_solver(random_seed, num_workers, max_deterministic_time)
     status_b = solver_b.Solve(model_b)
 
     if status_b not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
-        scheduled = [
-            ScheduledOp(
-                job_id=o.job_id,
-                op_index=o.op_index,
-                machine_id=o.machine_id,
-                start_slot=stage_a_starts[(o.job_id, o.op_index)],
-                end_slot=stage_a_starts[(o.job_id, o.op_index)] + o.duration_slots,
-            )
-            for o in operations
-        ]
-        return evaluate_schedule(
-            method=method_name,
-            status="feasible",
-            is_proven_optimal=False,
-            solve_time_s=time.perf_counter() - t0,
-            kw_cap=kw_cap,
-            horizon_slots=horizon_slots,
-            machines=machines,
-            jobs=jobs,
-            scheduled_ops=scheduled,
-            tariff=tariff,
-        )
+        return stage_b_result(incumbent.scheduled_ops, "feasible")
 
-    stage_b_optimal = status_b == cp_model.OPTIMAL
-    both_optimal = stage_a_optimal and stage_b_optimal
     scheduled = [
         ScheduledOp(
             job_id=o.job_id,
@@ -508,18 +580,11 @@ def solve_cpsat(
         )
         for o in operations
     ]
-    return evaluate_schedule(
-        method=method_name,
-        status="optimal" if both_optimal else "feasible",
-        is_proven_optimal=both_optimal,
-        solve_time_s=time.perf_counter() - t0,
-        kw_cap=kw_cap,
-        horizon_slots=horizon_slots,
-        machines=machines,
-        jobs=jobs,
-        scheduled_ops=scheduled,
-        tariff=tariff,
-    )
+    both_optimal = stage_a_optimal and status_b == cp_model.OPTIMAL
+    result = stage_b_result(scheduled, "optimal" if both_optimal else "feasible")
+    if not both_optimal and stage_b_cost(incumbent) < stage_b_cost(result):
+        return stage_b_result(incumbent.scheduled_ops, "feasible")
+    return result
 
 
 def solve_cpsat_price_blind_multiseed(
@@ -550,8 +615,9 @@ def solve_cpsat_price_blind_multiseed(
         )
         for s in seeds
     ]
-    feasible_runs = [r for r in runs if r.status != "infeasible"]
-    n_infeasible = len(runs) - len(feasible_runs)
+    feasible_runs = [r for r in runs if r.solved]
+    n_infeasible = sum(1 for r in runs if r.status == "infeasible")
+    n_no_schedule = sum(1 for r in runs if r.status == "no-schedule")
     n_not_opt = sum(1 for r in feasible_runs if r.status != "tardiness-optimal")
 
     if not feasible_runs:
@@ -559,7 +625,7 @@ def solve_cpsat_price_blind_multiseed(
             seeds=tuple(seeds),
             runs=runs,
             representative=runs[0],
-            status="infeasible",
+            status="infeasible" if n_infeasible else "no-schedule",
             all_tardiness_optimal=False,
             n_not_proven_optimal=0,
             n_infeasible=n_infeasible,
@@ -574,10 +640,11 @@ def solve_cpsat_price_blind_multiseed(
             mean_prorated_demand_charge=float("nan"),
             mean_monthly_demand_charge=float("nan"),
             mean_total_bill_objective=float("nan"),
+            n_no_schedule=n_no_schedule,
         )
 
     costs = [r.energy_cost_bdt for r in feasible_runs]
-    all_opt = (n_infeasible == 0) and (n_not_opt == 0)
+    all_opt = len(feasible_runs) == len(runs) and n_not_opt == 0
     status = "tardiness-optimal" if all_opt else "tardiness-feasible"
 
     return MultiSeedBlindResult(
@@ -599,7 +666,61 @@ def solve_cpsat_price_blind_multiseed(
         mean_prorated_demand_charge=float(np.mean([r.prorated_demand_charge for r in feasible_runs])),
         mean_monthly_demand_charge=float(np.mean([r.monthly_demand_charge_bdt for r in feasible_runs])),
         mean_total_bill_objective=float(np.mean([r.total_bill_objective for r in feasible_runs])),
+        n_no_schedule=n_no_schedule,
     )
+
+
+@dataclass(frozen=True)
+class LowestPeak:
+    peak_kw: float  # no schedule within the tardiness limit can have a lower measured peak
+    schedule: Optional[ScheduleResult]  # a schedule reaching peak_kw, or None if the search timed out
+
+
+def solve_lowest_peak(
+    machines: List[Machine],
+    jobs: List[Job],
+    operations: List[Operation],
+    tariff: TariffConfig,
+    kw_cap: float,
+    horizon_slots: int,
+    max_weighted_tardiness: int,
+    random_seed: int = 42,
+    max_deterministic_time: float = 5.0,
+) -> LowestPeak:
+    """
+    Lowest measured peak that still meets the tardiness limit. Climbs the attainable peak levels and
+    drops each one the solver proves impossible, so peak_kw is a proven bound even after a timeout.
+    """
+    t0 = time.perf_counter()
+    for level in attainable_peaks_kw(machines, operations, kw_cap):
+        built = _build_base_cpsat_model(machines, jobs, operations, level, horizon_slots)
+        if built is None:
+            continue
+        model, starts, _, total_wt, _, _ = built
+        model.Add(total_wt <= max_weighted_tardiness)
+        solver = _configure_solver(random_seed, 1, max_deterministic_time)
+        status = solver.Solve(model)
+        if status == cp_model.INFEASIBLE:
+            continue
+        if status not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
+            return LowestPeak(level, None)
+        ops = []
+        for o in operations:
+            s = int(solver.Value(starts[(o.job_id, o.op_index)]))
+            ops.append(ScheduledOp(o.job_id, o.op_index, o.machine_id, s, s + o.duration_slots))
+        return LowestPeak(level, evaluate_schedule(
+            method="Lowest peak",
+            status="feasible",
+            is_proven_optimal=False,
+            solve_time_s=time.perf_counter() - t0,
+            kw_cap=kw_cap,
+            horizon_slots=horizon_slots,
+            machines=machines,
+            jobs=jobs,
+            scheduled_ops=ops,
+            tariff=tariff,
+        ))
+    raise ValueError("No schedule satisfies the cap, horizon and tardiness limit")
 
 
 def solve_asap(
@@ -636,7 +757,7 @@ def solve_asap(
         for o in operations:
             s = int(solver.Value(starts[(o.job_id, o.op_index)]))
             scheduled.append(ScheduledOp(o.job_id, o.op_index, o.machine_id, s, s + o.duration_slots))
-    label = {cp_model.OPTIMAL: "optimal", cp_model.FEASIBLE: "feasible"}.get(status, "infeasible")
+    label = {cp_model.OPTIMAL: "optimal", cp_model.FEASIBLE: "feasible"}.get(status) or _no_schedule_label(status)
     return evaluate_schedule(
         method="Start-Early (price-blind)",
         status=label,

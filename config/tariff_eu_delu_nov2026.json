@@ -2,7 +2,7 @@
   "currency": "EUR",
   "verified": true,
   "data_source": "Bundesnetzagentur | SMARD.de via Energy-Charts API (CC BY 4.0), DE-LU day-ahead, November 2026",
-  "notes": "Real public DE-LU wholesale day-ahead hourly spot prices (verified, excludes retail grid fees/taxes). Industrial peak-kW demand charge rate (15.0 EUR/kW-month) is an UNVERIFIED placeholder.",
+  "notes": "Real public DE-LU wholesale day-ahead 15-minute spot prices (verified, excludes retail grid fees/taxes). Industrial peak-kW demand charge rate (15.0 EUR/kW-month) is an UNVERIFIED placeholder.",
   "slot_minutes": 15,
   "price_csv": "data/tariff_de_lu_15min_nov2026.csv",
   "price_column": "price_eur_per_kwh",

@@ -17,10 +17,14 @@ class ScheduledOp:
     end_slot: int  # exclusive
 
 
+# Statuses that carry no schedule: proven impossible, or the search ended without finding one.
+NO_SCHEDULE = ("infeasible", "no-schedule")
+
+
 @dataclass
 class ScheduleResult:
     method: str
-    status: str  # "optimal", "tardiness-optimal", "feasible", "tardiness-feasible", "infeasible"
+    status: str  # "optimal", "tardiness-optimal", "feasible", "tardiness-feasible", or one of NO_SCHEDULE
     is_proven_optimal: bool
     solve_time_s: float
     kw_cap: float
@@ -41,6 +45,10 @@ class ScheduleResult:
     demand_charge_mode: str = "sanctioned_fixed"
     prorated_demand_charge: float = 0.0
     total_bill_objective: float = 0.0
+
+    @property
+    def solved(self) -> bool:
+        return self.status not in NO_SCHEDULE
 
 
 def monthly_demand_charge_at_pf(
@@ -193,7 +201,7 @@ def evaluate_schedule(
     """Cost and evaluate any schedule identically across all methods and tariff modes."""
     fixed_monthly_dc = tariff.demand_charge_per_kw_month * (tariff.sanctioned_load_kw / tariff.power_factor)
 
-    if not scheduled_ops or status == "infeasible":
+    if not scheduled_ops or status in NO_SCHEDULE:
         return ScheduleResult(
             method=method,
             status=status,

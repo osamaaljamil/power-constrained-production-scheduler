@@ -1,4 +1,11 @@
-"""Stage 2 runner: real public DE-LU hourly spot CSV + optional measured peak-kW demand charge objective."""
+"""
+3-day benchmark on real DE-LU hourly prices: 10 job sets at 40% and 60% load, plus one canonical case.
+
+Per-instance results go to docs/results/ (they back the README table); the workbook and plot of the
+canonical case go to output/.
+"""
+
+import argparse
 
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import replace
@@ -41,22 +48,23 @@ def _run_4way_instance(args):
         seeds=DEFAULT_BLIND_SEEDS, num_workers=1, max_deterministic_time=DET_TIME_LIMIT,
         warm_start_ops=warm,
     )
+    asap = solve_asap(
+        machines, jobs, ops, tariff, KW_CAP, h, blind.best_run.total_weighted_tardiness,
+        warm_start_ops=blind.best_run.scheduled_ops, max_deterministic_time=DET_TIME_LIMIT,
+    )
     tou_only = solve_cpsat(
         machines, jobs, ops, tariff, kw_cap=KW_CAP, horizon_slots=h,
         use_price=True, optimize_peak_demand=False,
         random_seed=DEFAULT_BLIND_SEEDS[0], num_workers=1,
-        max_deterministic_time=DET_TIME_LIMIT, stage_a_result=blind.runs[0],
+        max_deterministic_time=DET_TIME_LIMIT, stage_a_result=blind.best_run,
+        known_schedules=blind.runs + [asap],
     )
     tou_peak = solve_cpsat(
         machines, jobs, ops, tariff, kw_cap=KW_CAP, horizon_slots=h,
         use_price=True, optimize_peak_demand=True,
         random_seed=DEFAULT_BLIND_SEEDS[0], num_workers=1,
-        max_deterministic_time=DET_TIME_LIMIT, stage_a_result=blind.runs[0],
-    )
-
-    asap = solve_asap(
-        machines, jobs, ops, tariff, KW_CAP, h, blind.runs[0].total_weighted_tardiness,
-        warm_start_ops=blind.runs[0].scheduled_ops, max_deterministic_time=DET_TIME_LIMIT,
+        max_deterministic_time=DET_TIME_LIMIT, stage_a_result=blind.best_run,
+        known_schedules=blind.runs + [asap, tou_only],
     )
     bound = cost_lower_bound(
         machines, jobs, ops, tariff, KW_CAP, h, tou_peak.total_weighted_tardiness,
@@ -85,6 +93,8 @@ def _run_4way_instance(args):
         "Blind_Peak_kW": round(blind.mean_peak_kw, 2),
         "Blind_Bill_Obj_EUR": round(blind.mean_total_bill_objective, 2),
         "Blind_Month_DC_EUR": round(blind.mean_monthly_demand_charge, 2),
+        "Blind_Late_Jobs": round(blind.mean_late_jobs, 2),
+        "Blind_Weighted_Tardiness": round(blind.mean_weighted_tardiness, 2),
         "TOU_Only_Status": tou_only.status,
         "TOU_Only_Opt": tou_only.is_proven_optimal,
         "TOU_Only_Energy_EUR": round(tou_only.energy_cost_bdt, 2),
@@ -98,12 +108,15 @@ def _run_4way_instance(args):
         "TOU_Peak_Bill_Obj_EUR": round(tou_peak.total_bill_objective, 2),
         "TOU_Peak_Month_DC_EUR": round(tou_peak.monthly_demand_charge_bdt, 2),
         "TOU_Peak_Late_Jobs": tou_peak.late_jobs,
+        "TOU_Peak_Weighted_Tardiness": tou_peak.total_weighted_tardiness,
         "Energy_Sav_TOU_vs_Blind_Pct": round((blind.mean_energy_cost_bdt - tou_only.energy_cost_bdt) / blind.mean_energy_cost_bdt * 100.0, 2),
         "Bill_Sav_TOUPeak_vs_Blind_Pct": round((blind.mean_total_bill_objective - tou_peak.total_bill_objective) / blind.mean_total_bill_objective * 100.0, 2),
         "Peak_kW_Cut_vs_Blind": round(blind.mean_peak_kw - tou_peak.peak_kw, 2),
         "Month_DC_Sav_EUR": round(blind.mean_monthly_demand_charge - tou_peak.monthly_demand_charge_bdt, 2),
         "ASAP_Bill_Obj_EUR": round(asap.total_bill_objective, 2),
         "ASAP_Peak_kW": round(asap.peak_kw, 2),
+        "ASAP_Late_Jobs": asap.late_jobs,
+        "ASAP_Weighted_Tardiness": asap.total_weighted_tardiness,
         "Bill_Sav_vs_ASAP_Pct": round((asap.total_bill_objective - tou_peak.total_bill_objective) / asap.total_bill_objective * 100.0, 2),
         "Lower_Bound_EUR": round(bound.lower_bound, 2),
         "Gap_Pct": round(bound.gap_pct(tou_peak.total_bill_objective), 2),
@@ -126,19 +139,19 @@ def export_canonical_stage2_excel_and_plot(tariff_path: Path, out_dir: Path) -> 
         machines, jobs, ops, tariff_prorated, kw_cap=KW_CAP, horizon_slots=h,
         use_price=True, optimize_peak_demand=False,
         random_seed=DEFAULT_BLIND_SEEDS[0], num_workers=1,
-        max_deterministic_time=DET_TIME_LIMIT, stage_a_result=blind.runs[0],
+        max_deterministic_time=DET_TIME_LIMIT, stage_a_result=blind.best_run, known_schedules=blind.runs,
     )
     tou_peak_pro = solve_cpsat(
         machines, jobs, ops, tariff_prorated, kw_cap=KW_CAP, horizon_slots=h,
         use_price=True, optimize_peak_demand=True,
         random_seed=DEFAULT_BLIND_SEEDS[0], num_workers=1,
-        max_deterministic_time=DET_TIME_LIMIT, stage_a_result=blind.runs[0],
+        max_deterministic_time=DET_TIME_LIMIT, stage_a_result=blind.best_run, known_schedules=blind.runs,
     )
     tou_peak_ratchet = solve_cpsat(
         machines, jobs, ops, tariff_ratchet, kw_cap=KW_CAP, horizon_slots=h,
         use_price=True, optimize_peak_demand=True,
         random_seed=DEFAULT_BLIND_SEEDS[0], num_workers=1,
-        max_deterministic_time=DET_TIME_LIMIT, stage_a_result=blind.runs[0],
+        max_deterministic_time=DET_TIME_LIMIT, stage_a_result=blind.best_run, known_schedules=blind.runs,
     )
 
     for r in [edd, tou_only, tou_peak_pro, tou_peak_ratchet] + blind.runs:
@@ -279,10 +292,15 @@ def export_canonical_stage2_excel_and_plot(tariff_path: Path, out_dir: Path) -> 
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--workers", type=int, default=2)
+    args = parser.parse_args()
     t0 = time.perf_counter()
     tariff_path = ROOT / "config" / "tariff_eu_delu.json"
     out_dir = ROOT / "output"
     out_dir.mkdir(parents=True, exist_ok=True)
+    results_dir = ROOT / "docs" / "results"
+    results_dir.mkdir(parents=True, exist_ok=True)
 
     print("=== Stage 2 Canonical 60% Instance (Seed 42, 120 kW Cap, Real DE-LU Hourly CSV) ===")
     comp_df = export_canonical_stage2_excel_and_plot(tariff_path, out_dir)
@@ -297,7 +315,7 @@ def main() -> None:
     print(f"\nRunning 20-set Stage 2 benchmark (10 sets x 40% & 60% load, 120 kW cap, prorated demand, det_time={DET_TIME_LIMIT})...")
     rows = []
     total_val = 0
-    with ProcessPoolExecutor(max_workers=2) as pool:
+    with ProcessPoolExecutor(max_workers=args.workers) as pool:
         for idx, (row, n_val) in enumerate(pool.map(_run_4way_instance, tasks), start=1):
             rows.append(row)
             total_val += n_val
@@ -305,7 +323,7 @@ def main() -> None:
                 print(f"  Completed {idx}/{len(tasks)} ({time.perf_counter() - t0:.1f}s elapsed)")
 
     raw_df = pd.DataFrame(rows)
-    raw_df.to_csv(out_dir / "stage2_benchmark_20runs.csv", index=False)
+    raw_df.to_csv(results_dir / "threeday_dec2026_runs.csv", index=False)
 
     summary_rows = []
     for pct in [40, 60]:
@@ -315,6 +333,7 @@ def main() -> None:
             "N_Runs": len(sub),
             "TOU_Peak_Proven_Opt": int(sub["TOU_Peak_Opt"].sum()),
             "Energy_Sav_TOU_vs_Blind_Mean_Pct": round(float(sub["Energy_Sav_TOU_vs_Blind_Pct"].mean()), 2),
+            "Energy_Sav_TOU_vs_Blind_Min_Pct": round(float(sub["Energy_Sav_TOU_vs_Blind_Pct"].min()), 2),
             "Energy_Sav_TOU_vs_Blind_Max_Pct": round(float(sub["Energy_Sav_TOU_vs_Blind_Pct"].max()), 2),
             "Peak_kW_Blind_Mean": round(float(sub["Blind_Peak_kW"].mean()), 2),
             "Peak_kW_TOU_Only_Mean": round(float(sub["TOU_Only_Peak_kW"].mean()), 2),
@@ -331,7 +350,7 @@ def main() -> None:
             "Gap_Max_Pct": round(float(sub["Gap_Pct"].max()), 2),
         })
     sum_df = pd.DataFrame(summary_rows)
-    sum_df.to_csv(out_dir / "stage2_benchmark_summary.csv", index=False)
+    sum_df.to_csv(results_dir / "threeday_dec2026_summary.csv", index=False)
     print(f"\nValidated all {total_val} Stage 2 schedules with 0 errors.")
     print("\n=== Stage 2 Multi-Instance Summary (DE-LU Hourly CSV + Prorated Peak Demand, 120 kW Cap) ===")
     print(sum_df.to_string(index=False))

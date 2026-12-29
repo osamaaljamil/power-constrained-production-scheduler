@@ -134,12 +134,16 @@ def test_independent_validator_catches_all_violations():
     assert any("Machine overlap" in e for e in errs)
 
 
-def test_price_blind_status_label_and_determinism():
+def _canonical_95kw_case():
     tariff = load_tariff(Path(__file__).resolve().parents[1] / "config" / "tariff.json")
     machines, jobs, ops, _ = generate_controlled_dataset(seed=42, target_bottleneck_util=0.60)
     edd = solve_edd(machines, jobs, ops, tariff, kw_cap=95.0)
     horizon = edd.horizon_slots
+    return tariff, machines, jobs, ops, horizon
 
+
+def test_price_aware_determinism():
+    tariff, machines, jobs, ops, horizon = _canonical_95kw_case()
     # Run price-aware twice at 95 kW with fixed seed & num_workers=1
     r1 = solve_cpsat(machines, jobs, ops, tariff, kw_cap=95.0, horizon_slots=horizon, use_price=True, random_seed=42, num_workers=1, max_deterministic_time=5.0)
     r2 = solve_cpsat(machines, jobs, ops, tariff, kw_cap=95.0, horizon_slots=horizon, use_price=True, random_seed=42, num_workers=1, max_deterministic_time=5.0)
@@ -149,7 +153,10 @@ def test_price_blind_status_label_and_determinism():
     assert r1.scheduled_ops == r2.scheduled_ops
     assert validate_schedule_independently(machines, jobs, ops, r1.scheduled_ops, 95.0, horizon) == []
 
+
+def test_price_blind_status_label():
     # Price-blind status must be "tardiness-optimal" (not "optimal")
+    tariff, machines, jobs, ops, horizon = _canonical_95kw_case()
     blind = solve_cpsat_price_blind_multiseed(machines, jobs, ops, tariff, kw_cap=95.0, horizon_slots=horizon, num_workers=1, max_deterministic_time=5.0)
     assert blind.status in ("tardiness-optimal", "tardiness-feasible")
     for run in blind.runs:

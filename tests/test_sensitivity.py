@@ -99,7 +99,7 @@ def test_cli_sensitivity_sweep_eu_and_infeasible_tracking():
         assert len(pa_flat) == 1
         assert float(pa_flat["Energy_Savings_vs_Blind_Pct"].iloc[0]) == 0.0
 
-    # Verify infeasible cap (50 kW < 68 kW minimum) is recorded and never dropped
+    # Verify infeasible cap (50 kW < 70 kW minimum) is recorded and never dropped
     with tempfile.TemporaryDirectory() as tmp:
         rc = cli_main([
             "sweep",

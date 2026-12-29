@@ -34,8 +34,8 @@ def _run_one(args):
     )
 
     edd = solve_edd(machines, jobs, ops, tariff, kw_cap=KW_CAP)
-    eval_horizon = edd.horizon_slots if edd.status != "infeasible" else 576
-    warm = edd.scheduled_ops if edd.status != "infeasible" else None
+    eval_horizon = edd.horizon_slots if edd.solved else 576
+    warm = edd.scheduled_ops if edd.solved else None
 
     blind = solve_cpsat_price_blind_multiseed(
         machines, jobs, ops, tariff, kw_cap=KW_CAP, horizon_slots=eval_horizon,
@@ -47,29 +47,29 @@ def _run_one(args):
         machines, jobs, ops, tariff, kw_cap=KW_CAP, horizon_slots=eval_horizon,
         use_price=True, random_seed=DEFAULT_BLIND_SEEDS[0], num_workers=1,
         max_deterministic_time=DET_TIME_LIMIT, warm_start_ops=warm,
-        stage_a_result=blind.runs[0],
+        stage_a_result=blind.best_run, known_schedules=blind.runs,
     )
 
     n_valid = 0
-    if edd.status != "infeasible":
+    if edd.solved:
         assert validate_schedule_independently(machines, jobs, ops, edd.scheduled_ops, KW_CAP, eval_horizon) == []
         n_valid += 1
     for r in blind.runs:
-        if r.status != "infeasible":
+        if r.solved:
             assert validate_schedule_independently(machines, jobs, ops, r.scheduled_ops, KW_CAP, eval_horizon) == []
             n_valid += 1
-    if pa.status != "infeasible":
+    if pa.solved:
         assert validate_schedule_independently(machines, jobs, ops, pa.scheduled_ops, KW_CAP, eval_horizon) == []
         n_valid += 1
 
-    if pa.status != "infeasible" and blind.status != "infeasible":
+    if pa.solved and blind.solved:
         sav_blind_bdt = blind.mean_energy_cost_bdt - pa.energy_cost_bdt
         sav_blind_pct = (sav_blind_bdt / blind.mean_energy_cost_bdt) * 100.0
     else:
         sav_blind_bdt = float("nan")
         sav_blind_pct = float("nan")
 
-    if pa.status != "infeasible" and edd.status != "infeasible":
+    if pa.solved and edd.solved:
         sav_edd_bdt = edd.energy_cost_bdt - pa.energy_cost_bdt
         sav_edd_pct = (sav_edd_bdt / edd.energy_cost_bdt) * 100.0
     else:
@@ -85,26 +85,26 @@ def _run_one(args):
         "Eval_Horizon_Slots": eval_horizon,
         "kW_Cap": KW_CAP,
         "EDD_Status": edd.status,
-        "EDD_Cost_BDT": round(edd.energy_cost_bdt, 2) if edd.status != "infeasible" else np.nan,
-        "EDD_Peak_Window_kWh": round(edd.peak_window_kwh, 2) if edd.status != "infeasible" else np.nan,
-        "EDD_Late_Jobs": edd.late_jobs if edd.status != "infeasible" else np.nan,
-        "EDD_Weighted_Tardiness": edd.total_weighted_tardiness if edd.status != "infeasible" else np.nan,
+        "EDD_Cost_BDT": round(edd.energy_cost_bdt, 2) if edd.solved else np.nan,
+        "EDD_Peak_Window_kWh": round(edd.peak_window_kwh, 2) if edd.solved else np.nan,
+        "EDD_Late_Jobs": edd.late_jobs if edd.solved else np.nan,
+        "EDD_Weighted_Tardiness": edd.total_weighted_tardiness if edd.solved else np.nan,
         "Blind_Status": blind.status,
         "Blind_All_Tardiness_Optimal": blind.all_tardiness_optimal,
         "Blind_Seeds_Not_Optimal": blind.n_not_proven_optimal,
-        "Blind_Mean_Cost_BDT": round(blind.mean_energy_cost_bdt, 2) if blind.status != "infeasible" else np.nan,
-        "Blind_Min_Cost_BDT": round(blind.min_energy_cost_bdt, 2) if blind.status != "infeasible" else np.nan,
-        "Blind_Max_Cost_BDT": round(blind.max_energy_cost_bdt, 2) if blind.status != "infeasible" else np.nan,
-        "Blind_Mean_Peak_Window_kWh": round(blind.mean_peak_window_kwh, 2) if blind.status != "infeasible" else np.nan,
-        "Blind_Mean_Late_Jobs": round(blind.mean_late_jobs, 2) if blind.status != "infeasible" else np.nan,
-        "Blind_Mean_Weighted_Tardiness": round(blind.mean_weighted_tardiness, 2) if blind.status != "infeasible" else np.nan,
+        "Blind_Mean_Cost_BDT": round(blind.mean_energy_cost_bdt, 2) if blind.solved else np.nan,
+        "Blind_Min_Cost_BDT": round(blind.min_energy_cost_bdt, 2) if blind.solved else np.nan,
+        "Blind_Max_Cost_BDT": round(blind.max_energy_cost_bdt, 2) if blind.solved else np.nan,
+        "Blind_Mean_Peak_Window_kWh": round(blind.mean_peak_window_kwh, 2) if blind.solved else np.nan,
+        "Blind_Mean_Late_Jobs": round(blind.mean_late_jobs, 2) if blind.solved else np.nan,
+        "Blind_Mean_Weighted_Tardiness": round(blind.mean_weighted_tardiness, 2) if blind.solved else np.nan,
         "PriceAware_Status": pa.status,
         "PriceAware_Proven_Optimal": pa.is_proven_optimal,
-        "PriceAware_Cost_BDT": round(pa.energy_cost_bdt, 2) if pa.status != "infeasible" else np.nan,
-        "PriceAware_Peak_Window_kWh": round(pa.peak_window_kwh, 2) if pa.status != "infeasible" else np.nan,
-        "PriceAware_Peak_kW": round(pa.peak_kw, 2) if pa.status != "infeasible" else np.nan,
-        "PriceAware_Late_Jobs": pa.late_jobs if pa.status != "infeasible" else np.nan,
-        "PriceAware_Weighted_Tardiness": pa.total_weighted_tardiness if pa.status != "infeasible" else np.nan,
+        "PriceAware_Cost_BDT": round(pa.energy_cost_bdt, 2) if pa.solved else np.nan,
+        "PriceAware_Peak_Window_kWh": round(pa.peak_window_kwh, 2) if pa.solved else np.nan,
+        "PriceAware_Peak_kW": round(pa.peak_kw, 2) if pa.solved else np.nan,
+        "PriceAware_Late_Jobs": pa.late_jobs if pa.solved else np.nan,
+        "PriceAware_Weighted_Tardiness": pa.total_weighted_tardiness if pa.solved else np.nan,
         "Savings_vs_Blind_BDT": round(sav_blind_bdt, 2) if not np.isnan(sav_blind_bdt) else np.nan,
         "Savings_vs_Blind_Pct": round(sav_blind_pct, 3) if not np.isnan(sav_blind_pct) else np.nan,
         "Savings_vs_EDD_BDT": round(sav_edd_bdt, 2) if not np.isnan(sav_edd_bdt) else np.nan,

@@ -11,7 +11,7 @@ from openpyxl.styles import Font, PatternFill, Alignment
 from openpyxl.utils import get_column_letter
 
 from .data import Machine, Job, TariffConfig
-from .costing import ScheduleResult, build_slot_tariff_arrays, compute_load_profile
+from .costing import NO_SCHEDULE, ScheduleResult, build_slot_tariff_arrays, compute_load_profile
 from .solver import MultiSeedBlindResult
 
 
@@ -66,13 +66,13 @@ def build_comparison_dataframe(
             "kW_Cap": blind_multi.representative.kw_cap,
             "Horizon_Slots": blind_multi.representative.horizon_slots,
             energy_col: round(blind_multi.mean_energy_cost_bdt, 2),
-            "Total_kWh": round(float(np.mean([r.total_kwh for r in blind_multi.runs if r.status != "infeasible"])), 2),
+            "Total_kWh": round(float(np.mean([r.total_kwh for r in blind_multi.runs if r.solved] or [np.nan])), 2),
             "Peak_Window_kWh": round(blind_multi.mean_peak_window_kwh, 2),
             "Peak_kW": round(blind_multi.mean_peak_kw, 2),
             "Late_Jobs": round(blind_multi.mean_late_jobs, 2),
             "Total_Tardiness_Slots": round(blind_multi.mean_total_tardiness_slots, 2),
             "Weighted_Tardiness": round(blind_multi.mean_weighted_tardiness, 2),
-            dc_col: round(blind_multi.representative.monthly_demand_charge_bdt, 2),
+            dc_col: round(blind_multi.mean_monthly_demand_charge, 2),
             "Notes": (
                 f"Cost range across seeds {list(blind_multi.seeds)}: "
                 f"{blind_multi.min_energy_cost_bdt:.2f}–{blind_multi.max_energy_cost_bdt:.2f} {curr}; "
@@ -93,9 +93,15 @@ def build_comparison_dataframe(
             "Total_Tardiness_Slots": price_res.total_tardiness_slots,
             "Weighted_Tardiness": price_res.total_weighted_tardiness,
             dc_col: round(price_res.monthly_demand_charge_bdt, 2),
-            "Notes": "Lexicographic: weighted tardiness first, then TOU energy cost",
+            "Notes": (
+                "Lexicographic: weighted tardiness first, then energy cost"
+                + (" plus peak demand charge" if dc_mode_label == "Measured" else "")
+            ),
         },
     ]
+    for row, solved in zip(rows, (edd_res.solved, blind_multi.solved, price_res.solved)):
+        if not solved:
+            row.update({"Late_Jobs": None, "Total_Tardiness_Slots": None, "Weighted_Tardiness": None, "Notes": "No schedule"})
     return pd.DataFrame(rows)
 
 
@@ -135,11 +141,11 @@ def export_excel_workbook(
     job_map = {j.job_id: j for j in jobs}
     m_map = {m.machine_id: m for m in machines}
 
-    # Schedule table (all 3 methods stacked; Price-Blind uses representative seed 101)
+    # Schedule table (all 3 methods stacked; Price-Blind uses its representative seed)
     sched_rows = []
     for label, res in [
         ("EDD", edd_res),
-        (f"CP-SAT Price-Blind (seed {blind_multi.seeds[0]})", blind_multi.representative),
+        (f"CP-SAT Price-Blind (seed {blind_multi.representative_seed})", blind_multi.representative),
         ("CP-SAT Price-Aware", price_res),
     ]:
         for op in sorted(res.scheduled_ops, key=lambda x: (x.start_slot, x.machine_id, x.job_id)):
@@ -180,9 +186,7 @@ def export_excel_workbook(
                 "Tariff_Window": "Peak" if is_peak[t] else "Off-Peak",
                 f"Rate_{tariff.currency}_per_kWh": rates[t],
                 "kW_Cap": price_res.kw_cap,
-                "PriceAware_M1_kW": round(float(prof_price["M1"][t]), 2),
-                "PriceAware_M2_kW": round(float(prof_price["M2"][t]), 2),
-                "PriceAware_M3_kW": round(float(prof_price["M3"][t]), 2),
+                **{f"PriceAware_{m.machine_id}_kW": round(float(prof_price[m.machine_id][t]), 2) for m in machines},
                 "PriceAware_Total_kW": round(float(prof_price["total_kw"][t]), 2),
                 "PriceBlind_Rep_Total_kW": round(float(prof_blind["total_kw"][t]), 2),
                 "EDD_Total_kW": round(float(prof_edd["total_kw"][t]), 2),
@@ -221,7 +225,7 @@ def plot_cap_sweep(
     }
 
     for method, (color, fmt) in styles.items():
-        sub = sweep_df[(sweep_df["Method"] == method) & (sweep_df["Status"] != "infeasible")].sort_values("kW_Cap")
+        sub = sweep_df[(sweep_df["Method"] == method) & (~sweep_df["Status"].isin(NO_SCHEDULE))].sort_values("kW_Cap")
         if sub.empty:
             continue
         ax1.plot(sub["kW_Cap"], sub[energy_col], fmt, color=color, linewidth=2, markersize=6, label=method)
@@ -250,7 +254,7 @@ def plot_experiment_summary(raw_df: pd.DataFrame, output_path: str | Path) -> No
     out = Path(output_path)
     out.parent.mkdir(parents=True, exist_ok=True)
 
-    feas = raw_df[raw_df["PriceAware_Status"] != "infeasible"].copy()
+    feas = raw_df[~raw_df["PriceAware_Status"].isin(NO_SCHEDULE)].copy()
     levels = sorted(feas["Load_Level_Pct"].unique())
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 4.8), dpi=150)
@@ -362,7 +366,7 @@ def plot_gantt_comparison(
         ax.grid(True, axis="x", alpha=0.3, zorder=1)
         ax.set_xlim(0, total_hours)
 
-    rep_seed = blind_multi.seeds[0]
+    rep_seed = blind_multi.representative_seed
     _draw_gantt(
         ax_b,
         blind_rep.scheduled_ops,
@@ -480,9 +484,9 @@ def plot_sensitivity_sweep(
         if stype == "demand_charge":
             xlabel = f"Demand Charge Rate ({curr}/kW-month)"
             y_top_col = bill_col
-            y_top_label = f"Total Bill (Energy + Prorated Demand, {curr})"
-            top_title = "Total Bill (Prorated Demand) vs. Demand Charge Rate"
-            bot_title = "Peak Power (kW) & Price-Aware Total Bill Savings (Prorated Demand, %)"
+            y_top_label = f"Total Bill (Energy + Demand Charge, {curr})"
+            top_title = "Total Bill vs. Demand Charge Rate"
+            bot_title = "Peak Power (kW) & Price-Aware Total Bill Savings (%)"
             sav_col = "Total_Bill_Savings_vs_Blind_Pct"
         else:
             xlabel = "Tariff Spread Multiplier (x)"
@@ -493,7 +497,7 @@ def plot_sensitivity_sweep(
             sav_col = "Energy_Savings_vs_Blind_Pct"
 
         for method, (color, fmt) in styles.items():
-            sub = sub_all[(sub_all["Method"] == method) & (sub_all["Status"] != "infeasible")].sort_values("Param_Value")
+            sub = sub_all[(sub_all["Method"] == method) & (~sub_all["Status"].isin(NO_SCHEDULE))].sort_values("Param_Value")
             if sub.empty:
                 continue
             ax_top.plot(sub["Param_Value"], sub[y_top_col], fmt, color=color, linewidth=2.0, markersize=6, label=method)
@@ -505,7 +509,7 @@ def plot_sensitivity_sweep(
         ax_top.set_ylabel(y_top_label, fontsize=9.5)
         ax_top.grid(True, alpha=0.3)
 
-        pa_sub = sub_all[(sub_all["Method"] == "CP-SAT Price-Aware") & (sub_all["Status"] != "infeasible")].sort_values("Param_Value")
+        pa_sub = sub_all[(sub_all["Method"] == "CP-SAT Price-Aware") & (~sub_all["Status"].isin(NO_SCHEDULE))].sort_values("Param_Value")
         if stype == "demand_charge":
             ax_bot.set_ylabel("Measured Peak Power (kW)", fontsize=9.5)
             ax_bot.set_xlabel(xlabel, fontsize=9.5)
@@ -514,7 +518,7 @@ def plot_sensitivity_sweep(
             if not pa_sub.empty:
                 l_sav, = ax_bot_r.plot(
                     pa_sub["Param_Value"], pa_sub[sav_col], "^-", color="#E7298A", linewidth=2.0, markersize=6.5,
-                    label="Price-Aware Total Bill Savings (Prorated Demand, %)",
+                    label="Price-Aware Total Bill Savings (%)",
                 )
                 ax_bot_r.set_ylabel("Price-Aware Savings vs. Blind (%)", color="#E7298A", fontsize=9.5)
                 ax_bot_r.tick_params(axis="y", labelcolor="#E7298A")
@@ -538,7 +542,7 @@ def plot_sensitivity_sweep(
             ax_bot_r = ax_bot.twinx()
             wt_handles = []
             for method, (color, fmt) in styles.items():
-                sub = sub_all[(sub_all["Method"] == method) & (sub_all["Status"] != "infeasible")].sort_values("Param_Value")
+                sub = sub_all[(sub_all["Method"] == method) & (~sub_all["Status"].isin(NO_SCHEDULE))].sort_values("Param_Value")
                 if sub.empty:
                     continue
                 ln, = ax_bot_r.plot(sub["Param_Value"], sub["Weighted_Tardiness"], fmt, color=color, linewidth=1.6, markersize=5.0, alpha=0.85, label=f"{method} WT")

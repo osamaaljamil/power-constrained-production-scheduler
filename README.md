@@ -1,6 +1,6 @@
 # Power-Constrained Job-Shop Scheduler (OR-Tools CP-SAT)
 
-[![CI](https://github.com/osamaaljamil/power-constrained-jobshop-scheduler/actions/workflows/ci.yml/badge.svg)](https://github.com/osamaaljamil/power-constrained-jobshop-scheduler/actions/workflows/ci.yml)
+[![CI](../../actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/Python-3.11%2B-blue)
 ![Solver](https://img.shields.io/badge/Solver-OR--Tools%20CP--SAT-orange)
 
